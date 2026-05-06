@@ -1,0 +1,189 @@
+/* ============================================================
+   HY · ALTERNATIVA-1 — TOKENS
+   Fonte única de verdade. Importa do brand HY ID26 e estende
+   com escala editorial (display gigante, motion cinematográfico).
+   ============================================================ */
+
+:root {
+  /* === 1. RAW PALETTE — invariável entre temas === */
+  --color-bege:           #c7b299;
+  --color-bege-warm:      #b69a7e;
+  --color-marrom:         #311c16;
+  --color-marrom-escuro:  #42210b;
+  --color-teal:           #356259;
+  --color-teal-deep:      #1a2d29;
+  --color-teal-mist:      #4a7a70;
+  --color-black:          #0a0a0a;
+  --color-graphite:       #191919;
+  --color-graphite-2:     #3a3938;
+  --color-stone:          #6b6b6b;
+  --color-mist:           #e8e8e8;
+  --color-cream:          #fefbe8;
+  --color-cream-warm:     #f7f1d8;
+  --color-white:          #ffffff;
+
+  /* === 2. SEMANTIC — DARK (default · editorial luxury) === */
+  --bg-primary:           var(--color-graphite);
+  --bg-secondary:         var(--color-black);
+  --bg-elevated:          var(--color-graphite-2);
+  --bg-warm:              var(--color-bege);
+  --bg-inverse:           var(--color-cream);
+  --bg-brand:             var(--color-teal);
+  --bg-brand-deep:        var(--color-teal-deep);
+
+  --text-primary:         var(--color-cream);
+  --text-secondary:       var(--color-bege);
+  --text-muted:           rgba(254, 251, 232, 0.55);
+  --text-inverse:         var(--color-marrom);
+  --text-on-brand:        var(--color-cream);
+  --text-on-warm:         var(--color-marrom);
+
+  --border-subtle:        rgba(199, 178, 153, 0.12);
+  --border-default:       rgba(199, 178, 153, 0.24);
+  --border-strong:        rgba(199, 178, 153, 0.40);
+
+  --accent:               var(--color-teal);
+  --accent-soft:          rgba(53, 98, 89, 0.18);
+  --accent-hover:         var(--color-bege);
+
+  /* === 3. TYPOGRAPHY — Plus Jakarta Sans com escala editorial === */
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-body:    "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono:    "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+
+  /* Escala editorial — displays grandes mas sempre legíveis */
+  --fs-display-xxl: clamp(2.75rem, 7.5vw, 7.5rem);   /* hero principal */
+  --fs-display-xl:  clamp(2.25rem, 6vw, 6rem);
+  --fs-display-l:   clamp(2rem, 4.5vw, 4.25rem);
+  --fs-display-m:   clamp(1.75rem, 3.4vw, 3rem);
+  --fs-h1:          clamp(1.75rem, 2.8vw, 2.5rem);
+  --fs-h2:          clamp(1.5rem, 2.2vw, 2rem);
+  --fs-h3:          clamp(1.125rem, 1.4vw, 1.375rem);
+  --fs-body-l:      1.125rem;
+  --fs-body:        1rem;
+  --fs-body-s:      0.9375rem;
+  --fs-caption:     0.8125rem;
+  --fs-overline:    0.75rem;
+  --fs-mono:        0.875rem;
+
+  --lh-tight:   1.0;
+  --lh-snug:    1.15;
+  --lh-base:    1.6;
+  --lh-relaxed: 1.75;
+
+  --tracking-tightest: -0.05em;
+  --tracking-tighter:  -0.03em;
+  --tracking-tight:    -0.015em;
+  --tracking-normal:   0;
+  --tracking-wide:     0.04em;
+  --tracking-wider:    0.12em;
+  --tracking-widest:   0.22em;
+
+  /* Pesos */
+  --fw-extralight: 200;
+  --fw-light:      300;
+  --fw-regular:    400;
+  --fw-medium:     500;
+  --fw-semibold:   600;
+  --fw-bold:       700;
+  --fw-extrabold:  800;
+
+  /* === 4. SPACING (8pt grid + editorial) === */
+  --space-1:  0.25rem;
+  --space-2:  0.5rem;
+  --space-3:  0.75rem;
+  --space-4:  1rem;
+  --space-5:  1.25rem;
+  --space-6:  1.5rem;
+  --space-8:  2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+  --space-40: 10rem;
+  --space-48: 12rem;
+  --space-64: 16rem;
+
+  /* === 5. LAYOUT === */
+  --container-max:  1680px;
+  --container-pad:  clamp(1.25rem, 4vw, 4rem);
+  --content-max:    72ch;
+  --header-height:  clamp(80px, 8vh, 112px);
+  --gutter:         clamp(1rem, 2vw, 2rem);
+
+  /* === 6. ELEVATION & RADII === */
+  --radius-xs:   2px;
+  --radius-sm:   4px;
+  --radius-md:   8px;
+  --radius-lg:   16px;
+  --radius-xl:   24px;
+  --radius-pill: 999px;
+
+  --shadow-sm:  0 2px 8px  rgba(0, 0, 0, 0.20);
+  --shadow-md:  0 8px 24px rgba(0, 0, 0, 0.28);
+  --shadow-lg:  0 24px 48px rgba(0, 0, 0, 0.36);
+  --shadow-xl:  0 40px 80px rgba(0, 0, 0, 0.45);
+
+  /* === 7. MOTION — cinematográfico === */
+  --ease-out:       cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out:    cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-cinema:    cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-expo-out:  cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-back:      cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --dur-instant: 80ms;
+  --dur-fast:    160ms;
+  --dur-base:    240ms;
+  --dur-slow:    420ms;
+  --dur-slower:  720ms;
+  --dur-cinema:  1200ms;
+
+  /* === 8. Z-INDEX === */
+  --z-base:    0;
+  --z-raised:  10;
+  --z-overlay: 100;
+  --z-header:  500;
+  --z-modal:   1000;
+  --z-toast:   2000;
+  --z-intro:   9000;
+}
+
+/* === LIGHT THEME — opt-in via data-theme="light" === */
+[data-theme="light"] {
+  --bg-primary:    var(--color-cream);
+  --bg-secondary:  var(--color-white);
+  --bg-elevated:   var(--color-mist);
+  --bg-warm:       var(--color-bege);
+  --bg-inverse:    var(--color-graphite);
+
+  --text-primary:   var(--color-graphite);
+  --text-secondary: var(--color-graphite-2);
+  --text-muted:     rgba(25, 25, 25, 0.55);
+  --text-inverse:   var(--color-cream);
+
+  --border-subtle:  rgba(25, 25, 25, 0.08);
+  --border-default: rgba(25, 25, 25, 0.16);
+  --border-strong:  rgba(25, 25, 25, 0.32);
+
+  --accent:         var(--color-teal);
+  --accent-soft:    rgba(53, 98, 89, 0.12);
+  --accent-hover:   var(--color-teal-deep);
+
+  --shadow-sm:  0 1px 2px  rgba(25, 25, 25, 0.06);
+  --shadow-md:  0 8px 24px rgba(25, 25, 25, 0.10);
+  --shadow-lg:  0 24px 48px rgba(49, 28, 22, 0.14);
+}
+
+/* === REDUCED MOTION — desliga animações e transições === */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-instant: 1ms;
+    --dur-fast:    1ms;
+    --dur-base:    1ms;
+    --dur-slow:    1ms;
+    --dur-slower:  1ms;
+    --dur-cinema:  1ms;
+  }
+}

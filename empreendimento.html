@@ -1,0 +1,973 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#191919">
+
+  <title>Arbor Residence — HY Empreendimentos · Praia do Mariscal, Bombinhas</title>
+  <meta name="description" content="Arbor Residence: o luxo da simplicidade em um cenário preservado. Apartamentos de 80–85m² e coberturas de 168m² na Praia do Mariscal, Bombinhas/SC.">
+
+  <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="preconnect" href="https://unpkg.com">
+
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/app.css">
+  <link rel="stylesheet" href="assets/css/empreendimento.css">
+
+  <meta property="og:title" content="Arbor Residence — HY Empreendimentos">
+  <meta property="og:description" content="O luxo da simplicidade em um cenário preservado. Praia do Mariscal · Bombinhas.">
+  <meta property="og:image" content="assets/sources/arbor-residence/imagens-renderizadas/arbor-residence-fachada-noturna-1.webp">
+  <meta property="og:type" content="article">
+</head>
+<body>
+
+  <a href="#main" class="skip-link">Pular para o conteúdo</a>
+
+  <!-- ========== HEADER ========== -->
+  <header class="header" data-header role="banner">
+    <a href="index.html" class="header__brand no-outline" aria-label="HY Empreendimentos — voltar para o início">
+      <span data-brand-symbol aria-hidden="true"></span>
+      <span class="sr-only">HY Empreendimentos</span>
+    </a>
+
+    <nav class="header__nav" aria-label="Navegação principal">
+      <a href="index.html">Início</a>
+      <a href="index.html#empreendimentos" class="header__nav-trigger" data-emp-modal-trigger aria-current="true">Empreendimentos</a>
+      <a href="contato.html">Contato</a>
+    </nav>
+
+    <div class="header__cta">
+      <a href="contato.html" class="btn btn--ghost btn--icon-arrow">Conversar</a>
+      <button class="menu-toggle" type="button" data-menu-toggle aria-controls="menuOverlay" aria-expanded="false" aria-label="Abrir menu">
+        <span class="menu-toggle__icon" aria-hidden="true"></span>
+        <span>Menu</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="menu-overlay" id="menuOverlay" data-menu-overlay role="dialog" aria-label="Menu" aria-modal="true">
+    <div></div>
+    <nav class="menu-overlay__nav" aria-label="Menu principal">
+      <a href="index.html">Início.</a>
+      <div class="menu-overlay__group">
+        <span class="menu-overlay__group-label">Empreendimentos.</span>
+        <div class="menu-overlay__sublist">
+          <a href="empreendimento.html" data-num="01" aria-current="page">Arbor Residence<small>Mariscal · Bombinhas</small></a>
+          <a href="index.html#emp-piemonte" data-num="02">Piemonte Residence<small>Mariscal · Bombinhas</small></a>
+          <a href="index.html#emp-serenita" data-num="03">Serenitá<small>Quatro Ilhas · Bombinhas</small></a>
+          <a href="index.html#emp-tramonto" data-num="04">Tramonto del Mare<small>Meia Praia · Itapema</small></a>
+        </div>
+      </div>
+      <a href="contato.html">Contato.</a>
+    </nav>
+    <div class="menu-overlay__foot">
+      <span class="caption">HY · Empreendimentos</span>
+      <a href="mailto:contato@hyempreendimentos.com.br">contato@hyempreendimentos.com.br</a>
+    </div>
+  </div>
+
+  <div class="scroll-progress" aria-hidden="true">
+    <span class="scroll-progress__bar" data-scroll-bar></span>
+  </div>
+
+  <!-- ========== TOC FLUTUANTE ========== -->
+  <aside class="emp-toc" data-emp-toc aria-label="Navegação interna do empreendimento">
+    <a href="#top" data-toc-target="__top" class="emp-toc__item emp-toc__item--top">
+      <span class="emp-toc__dot emp-toc__dot--up" aria-hidden="true"></span>
+      <span class="emp-toc__label">Topo</span>
+    </a>
+    <a href="#sobre" data-toc-target="#sobre" class="emp-toc__item">
+      <span class="emp-toc__dot" aria-hidden="true"></span>
+      <span class="emp-toc__label">Conceito</span>
+    </a>
+    <a href="#trailer" data-toc-target="#trailer" class="emp-toc__item">
+      <span class="emp-toc__dot" aria-hidden="true"></span>
+      <span class="emp-toc__label">Trailer</span>
+    </a>
+    <a href="#galeria" data-toc-target="#galeria" class="emp-toc__item">
+      <span class="emp-toc__dot" aria-hidden="true"></span>
+      <span class="emp-toc__label">Espaços</span>
+    </a>
+    <a href="#capa" data-toc-target="#capa" class="emp-toc__item emp-toc__item--sub">
+      <span class="emp-toc__dot" aria-hidden="true"></span>
+      <span class="emp-toc__label">Capa</span>
+    </a>
+    <a href="#pav-terreo" data-toc-target="#pav-terreo" class="emp-toc__item emp-toc__item--sub">
+      <span class="emp-toc__dot" aria-hidden="true"></span>
+      <span class="emp-toc__label">Térreo</span>
+    </a>
+    <a href="#pav-lazer" data-toc-target="#pav-lazer" class="emp-toc__item emp-toc__item--sub">
+      <span class="emp-toc__dot" aria-hidden="true"></span>
+      <span class="emp-toc__label">Lazer</span>
+    </a>
+    <a href="#pav-tipo" data-toc-target="#pav-tipo" class="emp-toc__item emp-toc__item--sub">
+      <span class="emp-toc__dot" aria-hidden="true"></span>
+      <span class="emp-toc__label">Tipo</span>
+    </a>
+    <a href="#pav-cobertura" data-toc-target="#pav-cobertura" class="emp-toc__item emp-toc__item--sub">
+      <span class="emp-toc__dot" aria-hidden="true"></span>
+      <span class="emp-toc__label">Cobertura</span>
+    </a>
+    <a href="#tipologias" data-toc-target="#tipologias" class="emp-toc__item">
+      <span class="emp-toc__dot" aria-hidden="true"></span>
+      <span class="emp-toc__label">Tipologias</span>
+    </a>
+    <a href="#amenidades" data-toc-target="#amenidades" class="emp-toc__item">
+      <span class="emp-toc__dot" aria-hidden="true"></span>
+      <span class="emp-toc__label">Amenidades</span>
+    </a>
+    <a href="#localizacao" data-toc-target="#localizacao" class="emp-toc__item">
+      <span class="emp-toc__dot" aria-hidden="true"></span>
+      <span class="emp-toc__label">Localização</span>
+    </a>
+    <a href="#obra" data-toc-target="#obra" class="emp-toc__item">
+      <span class="emp-toc__dot" aria-hidden="true"></span>
+      <span class="emp-toc__label">Obra</span>
+    </a>
+    <a href="#cronograma" data-toc-target="#cronograma" class="emp-toc__item emp-toc__item--sub">
+      <span class="emp-toc__dot" aria-hidden="true"></span>
+      <span class="emp-toc__label">Cronograma</span>
+    </a>
+    <a href="#andamento" data-toc-target="#andamento" class="emp-toc__item emp-toc__item--sub">
+      <span class="emp-toc__dot" aria-hidden="true"></span>
+      <span class="emp-toc__label">Andamento</span>
+    </a>
+    <a href="#cta" data-toc-target="#cta" class="emp-toc__item">
+      <span class="emp-toc__dot" aria-hidden="true"></span>
+      <span class="emp-toc__label">Visitar</span>
+    </a>
+  </aside>
+
+  <!-- ========== MAIN ========== -->
+  <main id="main" data-barba="container" data-barba-namespace="empreendimento">
+
+    <!-- ========== HERO ========== -->
+    <section class="emp-hero" aria-labelledby="emp-title">
+      <div class="emp-hero__media" aria-hidden="true">
+        <img src="assets/sources/arbor-residence/imagens-renderizadas/arbor-residence-fachada-noturna-1.webp"
+             alt=""
+             fetchpriority="high">
+        <div class="emp-hero__overlay"></div>
+      </div>
+
+      <div class="emp-hero__content container">
+        <h1 id="emp-title" class="emp-hero__title">
+          <span class="sr-only">Arbor Residence</span>
+          <img class="emp-hero__logo"
+               src="assets/brands/logotipo-arbor-light.svg"
+               alt=""
+               aria-hidden="true"
+               width="540" height="352">
+        </h1>
+
+        <p class="emp-hero__lede">
+          O luxo da simplicidade em um cenário preservado por essência. Praia do Mariscal, Bombinhas — Santa Catarina.
+        </p>
+
+        <div class="emp-hero__cta">
+          <a href="contato.html" class="btn btn--primary btn--icon-arrow">Visitar o stand</a>
+          <a href="assets/sources/arbor-residence/BookDigital-Arbor-Residence.pdf" class="btn btn--ghost btn--icon-arrow" target="_blank" rel="noopener">Book digital</a>
+        </div>
+
+        <nav class="emp-hero__crumb" aria-label="Migalhas">
+          <a href="index.html">HY</a>
+          <span aria-hidden="true">/</span>
+          <span>Empreendimentos</span>
+          <span aria-hidden="true">/</span>
+          <span>Arbor Residence</span>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ========== RIBBON SPECS ========== -->
+    <section class="emp-ribbon" aria-label="Ficha técnica resumida">
+      <div class="emp-ribbon__inner">
+        <div class="emp-ribbon__item">
+          <span class="emp-ribbon__label">Tipologia</span>
+          <span class="emp-ribbon__value">02 e 03 suítes</span>
+        </div>
+        <div class="emp-ribbon__item">
+          <span class="emp-ribbon__label">Área</span>
+          <span class="emp-ribbon__value">80–168 m²</span>
+        </div>
+        <div class="emp-ribbon__item">
+          <span class="emp-ribbon__label">Vagas</span>
+          <span class="emp-ribbon__value">2 + box de praia</span>
+        </div>
+        <div class="emp-ribbon__item">
+          <span class="emp-ribbon__label">Entrega</span>
+          <span class="emp-ribbon__value">2027 · 2º sem.</span>
+        </div>
+        <div class="emp-ribbon__item">
+          <span class="emp-ribbon__label">Status</span>
+          <span class="emp-ribbon__value">Em obra · 32%</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SOBRE ========== -->
+    <section class="emp-sobre" id="sobre" aria-labelledby="sobre-title">
+      <div class="emp-sobre__grid">
+        <div>
+          <p class="eyebrow">Conceito</p>
+          <h2 id="sobre-title" class="emp-sobre__title">
+            A casa como <em>continuação do terreno.</em>
+          </h2>
+        </div>
+        <div class="emp-sobre__body reveal">
+          <p>Arbor Residence nasce na Praia do Mariscal, em Bombinhas — refúgio de natureza preservada, mar cristalino e estilo de vida leve. O empreendimento é desenhado para emoldurar a paisagem sem competir com ela: volumetria horizontal, materiais que envelhecem bem ao sal, e áreas comuns como continuação do terreno.</p>
+          <p>São quatro apartamentos por andar (80–85m², duas suítes), duas coberturas (132m² + 36m² de terraço, três suítes) e área de lazer de aproximadamente 360m² — hall de entrada decorado, salão de festas com churrasqueira, sauna, espaço kids, sala de jogos, academia e pátio externo com piscina.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== TRAILER ========== -->
+    <section class="emp-trailer" id="trailer" aria-labelledby="trailer-title">
+      <div class="emp-trailer__inner">
+        <header class="emp-trailer__head">
+          <div class="emp-trailer__head-title">
+            <p class="eyebrow">Trailer · Arbor Residence</p>
+            <h2 id="trailer-title">O Arbor<br><em class="italic-accent">em movimento.</em></h2>
+          </div>
+          <p class="lede">Um minuto pelo terreno, fachada e áreas comuns — para sentir a escala do empreendimento antes da visita.</p>
+        </header>
+
+        <div class="emp-trailer__rule" aria-hidden="true">
+          <span class="emp-trailer__rule-label">Reel</span>
+          <span class="emp-trailer__rule-line"></span>
+          <span class="emp-trailer__rule-meta">01 : 23</span>
+        </div>
+
+        <div class="emp-trailer__player" data-trailer-player>
+          <img class="emp-trailer__poster"
+               src="assets/sources/arbor-residence/imagens-renderizadas/arbor-residence-fachada-noturna-1.webp"
+               alt="" aria-hidden="true">
+          <div class="emp-trailer__overlay" aria-hidden="true"></div>
+
+          <video preload="metadata" playsinline aria-label="Trailer Arbor Residence">
+            <source src="assets/sources/arbor-residence/arbor-residence-trailer.web.mp4" type="video/mp4">
+            Seu navegador não suporta vídeo.
+          </video>
+
+          <button class="emp-trailer__play" type="button" data-trailer-play
+                  aria-label="Reproduzir trailer Arbor Residence">
+            <span class="emp-trailer__play-icon" aria-hidden="true"></span>
+          </button>
+
+          <span class="emp-trailer__caption" aria-hidden="true">Reproduzir · 1m 23s</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== GALERIA HORIZONTAL ========== -->
+    <section class="emp-galeria" id="galeria" aria-labelledby="galeria-title">
+      <!-- Abertura no esquema stack 2-col (texto + imagem) -->
+      <article class="emp-galeria__opener" aria-labelledby="galeria-title">
+        <div class="emp-galeria__opener-text">
+          <p class="eyebrow">Espaços</p>
+          <h2 id="galeria-title">Cada ambiente, <em class="italic-accent">um respiro.</em></h2>
+          <p class="lede">Da fachada ao espaço kids — role para explorar os ambientes do Arbor.</p>
+        </div>
+        <figure class="emp-galeria__opener-media" aria-hidden="true">
+          <img src="assets/sources/arbor-residence/imagens-renderizadas/arbor-residence-patio-externo.webp"
+               alt="" loading="lazy" decoding="async">
+        </figure>
+      </article>
+
+      <div class="emp-galeria__viewport" data-galeria-viewport>
+        <span class="emp-galeria__hint" aria-hidden="true">Role para explorar</span>
+        <div class="emp-galeria__track" data-galeria-track>
+
+          <!-- ===== ABERTURA · Capa editorial + Fachada ===== -->
+          <figure class="emp-galeria__item emp-galeria__item--xl" id="capa">
+            <img src="assets/images/arbor/capa.webp"
+                 alt="Capa editorial do Arbor Residence — folhagem botânica com logotipo." loading="lazy" decoding="async">
+          </figure>
+
+          <figure class="emp-galeria__item emp-galeria__item--xl">
+            <img src="assets/sources/arbor-residence/imagens-renderizadas/arbor-residence-fachada-diurna.webp"
+                 alt="Fachada diurna do Arbor Residence vista da rua." loading="lazy" decoding="async">
+            <figcaption class="emp-galeria__caption">Fachada · diurna</figcaption>
+          </figure>
+
+          <figure class="emp-galeria__item emp-galeria__item--m">
+            <img src="assets/sources/arbor-residence/imagens-renderizadas/arbor-residence-fachada-detalhe.webp"
+                 alt="Detalhe da fachada com madeira e pedra natural." loading="lazy" decoding="async">
+            <figcaption class="emp-galeria__caption">Detalhe da fachada</figcaption>
+          </figure>
+
+          <figure class="emp-galeria__item emp-galeria__item--xl">
+            <img src="assets/images/arbor/vista-drone.webp"
+                 alt="Vista aérea da Praia do Mariscal em Bombinhas, com mar cristalino, mata atlântica e o Arbor em primeiro plano." loading="lazy" decoding="async">
+            <figcaption class="emp-galeria__caption">Vista aérea · Praia do Mariscal</figcaption>
+          </figure>
+
+          <!-- ===== 01 · PAVIMENTO TÉRREO ===== -->
+          <div class="emp-galeria__separator" id="pav-terreo">
+            <p class="eyebrow">01 · Térreo</p>
+            <p class="emp-galeria__separator__big">Pavimento<br><em>térreo.</em></p>
+          </div>
+
+          <figure class="emp-galeria__item emp-galeria__item--xl">
+            <img src="assets/images/arbor/planta-terreo.webp"
+                 alt="Planta do pavimento térreo do Arbor — amplas vagas de garagem com acesso pela Rua Andaluzita." loading="lazy" decoding="async">
+          </figure>
+
+          <figure class="emp-galeria__item emp-galeria__item--w">
+            <img src="assets/sources/arbor-residence/imagens-renderizadas/arbor-residence-hall-de-entrada.webp"
+                 alt="Hall de entrada decorado com pé direito alto e jardim." loading="lazy" decoding="async">
+            <figcaption class="emp-galeria__caption">Pavimento Térreo · Hall de entrada</figcaption>
+          </figure>
+
+          <figure class="emp-galeria__item emp-galeria__item--m">
+            <img src="assets/sources/arbor-residence/imagens-renderizadas/arbor-residence-insercao-01.webp"
+                 alt="Inserção urbana do Arbor em Mariscal." loading="lazy" decoding="async">
+            <figcaption class="emp-galeria__caption">Pavimento Térreo · Inserção urbana</figcaption>
+          </figure>
+
+          <!-- ===== 02 · ÁREA DE LAZER ===== -->
+          <div class="emp-galeria__separator" id="pav-lazer">
+            <p class="eyebrow">02 · Lazer · 360 m²</p>
+            <p class="emp-galeria__separator__big">Área de<br><em>lazer.</em></p>
+          </div>
+
+          <figure class="emp-galeria__item emp-galeria__item--xl">
+            <img src="assets/images/arbor/planta-lazer.webp"
+                 alt="Planta do pavimento de lazer com piscina, salão de festas, academia, sauna, brinquedoteca e sala de jogos." loading="lazy" decoding="async">
+          </figure>
+
+          <figure class="emp-galeria__item emp-galeria__item--xl">
+            <img src="assets/sources/arbor-residence/imagens-renderizadas/arbor-residence-piscina.webp"
+                 alt="Piscina ao ar livre integrada ao pátio." loading="lazy" decoding="async">
+            <figcaption class="emp-galeria__caption">Pavimento Lazer · Piscina</figcaption>
+          </figure>
+
+          <figure class="emp-galeria__item emp-galeria__item--w">
+            <img src="assets/sources/arbor-residence/imagens-renderizadas/arbor-residence-patio-externo.webp"
+                 alt="Pátio externo com mobiliário e vegetação tropical." loading="lazy" decoding="async">
+            <figcaption class="emp-galeria__caption">Pavimento Lazer · Pátio externo</figcaption>
+          </figure>
+
+          <figure class="emp-galeria__item emp-galeria__item--m">
+            <img src="assets/sources/arbor-residence/imagens-renderizadas/arbor-residence-salao-de-festas.webp"
+                 alt="Salão de festas com churrasqueira e mesa coletiva." loading="lazy" decoding="async">
+            <figcaption class="emp-galeria__caption">Pavimento Lazer · Salão de festas</figcaption>
+          </figure>
+
+          <figure class="emp-galeria__item emp-galeria__item--m">
+            <img src="assets/sources/arbor-residence/imagens-renderizadas/arbor-residence-sala-de-jogos.webp"
+                 alt="Sala de jogos com mesa de sinuca." loading="lazy" decoding="async">
+            <figcaption class="emp-galeria__caption">Pavimento Lazer · Sala de jogos</figcaption>
+          </figure>
+
+          <figure class="emp-galeria__item emp-galeria__item--m">
+            <img src="assets/sources/arbor-residence/imagens-renderizadas/arbor-residence-espaco-kids.webp"
+                 alt="Espaço kids / brinquedoteca com brinquedos e tapete colorido." loading="lazy" decoding="async">
+            <figcaption class="emp-galeria__caption">Pavimento Lazer · Brinquedoteca</figcaption>
+          </figure>
+
+          <figure class="emp-galeria__item emp-galeria__item--m">
+            <img src="assets/sources/arbor-residence/imagens-renderizadas/arbor-residence-academia.webp"
+                 alt="Academia com equipamentos e luz natural." loading="lazy" decoding="async">
+            <figcaption class="emp-galeria__caption">Pavimento Lazer · Academia</figcaption>
+          </figure>
+
+          <figure class="emp-galeria__item emp-galeria__item--m">
+            <img src="assets/sources/arbor-residence/imagens-renderizadas/arbor-residence-sauna.webp"
+                 alt="Sauna em madeira clara." loading="lazy" decoding="async">
+            <figcaption class="emp-galeria__caption">Pavimento Lazer · Sauna</figcaption>
+          </figure>
+
+          <!-- ===== 03 · APARTAMENTO TIPO ===== -->
+          <div class="emp-galeria__separator" id="pav-tipo">
+            <p class="eyebrow">03 · Tipo · 80–85 m²</p>
+            <p class="emp-galeria__separator__big">Apartamento<br><em>tipo.</em></p>
+          </div>
+
+          <figure class="emp-galeria__item emp-galeria__item--xl">
+            <img src="assets/images/arbor/planta-tipo.webp"
+                 alt="Planta baixa do pavimento tipo — quatro apartamentos por andar com 02 suítes, varandas e sacadas com churrasqueira." loading="lazy" decoding="async">
+          </figure>
+
+          <figure class="emp-galeria__item emp-galeria__item--xl">
+            <img src="assets/images/arbor/tipo-living.webp"
+                 alt="Living do apartamento tipo com vista para o mar, lustres pendurados e cozinha integrada." loading="lazy" decoding="async">
+            <figcaption class="emp-galeria__caption">Apartamento Tipo · Living</figcaption>
+          </figure>
+
+          <figure class="emp-galeria__item emp-galeria__item--w">
+            <img src="assets/images/arbor/tipo-suite.webp"
+                 alt="Suíte master do apartamento tipo, com closet integrado e iluminação natural." loading="lazy" decoding="async">
+            <figcaption class="emp-galeria__caption">Apartamento Tipo · Suíte master</figcaption>
+          </figure>
+
+          <!-- ===== 04 · COBERTURA ===== -->
+          <div class="emp-galeria__separator" id="pav-cobertura">
+            <p class="eyebrow">04 · Cobertura · 168 m²</p>
+            <p class="emp-galeria__separator__big">Cobertura<br><em>01 e 02.</em></p>
+          </div>
+
+          <figure class="emp-galeria__item emp-galeria__item--xl">
+            <img src="assets/images/arbor/planta-cobertura.webp"
+                 alt="Planta baixa da cobertura — duas unidades de 03 suítes, 132 m² internos + 36 m² de terraço." loading="lazy" decoding="async">
+          </figure>
+
+          <figure class="emp-galeria__item emp-galeria__item--xl">
+            <img src="assets/images/arbor/cobertura-living.webp"
+                 alt="Living da cobertura com vista panorâmica do mar e mesa de jantar redonda em mármore." loading="lazy" decoding="async">
+            <figcaption class="emp-galeria__caption">Cobertura · Living</figcaption>
+          </figure>
+
+          <figure class="emp-galeria__item emp-galeria__item--xl">
+            <img src="assets/images/arbor/cobertura-suite.webp"
+                 alt="Suíte master da cobertura com vista panorâmica do litoral." loading="lazy" decoding="async">
+            <figcaption class="emp-galeria__caption">Cobertura · Suíte master</figcaption>
+          </figure>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== TIPOLOGIAS ========== -->
+    <section class="emp-tipologias" id="tipologias" aria-labelledby="tipologias-title">
+      <header class="emp-tipologias__head">
+        <p class="eyebrow">Tipologias · Três opções</p>
+        <h2 id="tipologias-title">Três <em class="italic-accent">jeitos de morar</em> a mesma praia.</h2>
+      </header>
+
+      <div class="emp-tipologias__grid">
+        <article class="tipologia reveal">
+          <a class="tipologia__link" href="#pav-tipo" data-toc-target="#pav-tipo" aria-label="Ver planta do Apartamento Tipo A na galeria">Ver planta na galeria</a>
+<p class="tipologia__num">Tipo A</p>
+          <h3 class="tipologia__name">Apartamento <em>tipo A.</em></h3>
+          <p class="tipologia__area">85<sup>m²</sup></p>
+          <dl class="tipologia__specs">
+            <div><dt>Suítes</dt><dd>02</dd></div>
+            <div><dt>Vagas</dt><dd>02 + box</dd></div>
+            <div><dt>Por andar</dt><dd>04 unid.</dd></div>
+            <div><dt>Posição</dt><dd>Frente</dd></div>
+          </dl>
+          <p class="tipologia__desc">Planta integrada, varanda gourmet e suíte master com hidromassagem.</p>
+        </article>
+
+        <article class="tipologia reveal" data-reveal-delay="100">
+          <a class="tipologia__link" href="#pav-tipo" data-toc-target="#pav-tipo" aria-label="Ver planta do Apartamento Tipo B na galeria">Ver planta na galeria</a>
+<p class="tipologia__num">Tipo B</p>
+          <h3 class="tipologia__name">Apartamento <em>tipo B.</em></h3>
+          <p class="tipologia__area">80<sup>m²</sup></p>
+          <dl class="tipologia__specs">
+            <div><dt>Suítes</dt><dd>02</dd></div>
+            <div><dt>Vagas</dt><dd>02 + box</dd></div>
+            <div><dt>Por andar</dt><dd>04 unid.</dd></div>
+            <div><dt>Posição</dt><dd>Lateral</dd></div>
+          </dl>
+          <p class="tipologia__desc">Mesma essência do Tipo A, com vista para a mata atlântica preservada.</p>
+        </article>
+
+        <article class="tipologia reveal" data-reveal-delay="200">
+          <a class="tipologia__link" href="#pav-cobertura" data-toc-target="#pav-cobertura" aria-label="Ver planta da Cobertura na galeria">Ver planta na galeria</a>
+<p class="tipologia__num">Cobertura</p>
+          <h3 class="tipologia__name">Cobertura <em>01 / 02.</em></h3>
+          <p class="tipologia__area">168<sup>m²</sup></p>
+          <dl class="tipologia__specs">
+            <div><dt>Suítes</dt><dd>03</dd></div>
+            <div><dt>Vagas</dt><dd>02 + box</dd></div>
+            <div><dt>Internos</dt><dd>132 m²</dd></div>
+            <div><dt>Terraço</dt><dd>36 m²</dd></div>
+          </dl>
+          <p class="tipologia__desc">Apenas duas no empreendimento. Terraço aberto com vista 270° do mar de Mariscal.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========== AMENIDADES ========== -->
+    <section class="emp-amenidades" id="amenidades" aria-labelledby="amenidades-title">
+      <div class="emp-amenidades__inner">
+        <header class="emp-amenidades__head">
+          <p class="eyebrow">Áreas comuns · 360 m²</p>
+          <h2 id="amenidades-title">Lazer como <em class="italic-accent">extensão do terreno.</em></h2>
+        </header>
+
+        <div class="emp-amenidades__grid">
+          <article class="amenidade reveal">
+            <span class="amenidade__num">01</span>
+            <span class="amenidade__icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32"><path d="M6 26V12L16 4l10 8v14M6 26h20M12 26v-8h8v8"/></svg>
+            </span>
+            <p class="amenidade__label">Hall de entrada decorado</p>
+          </article>
+          <article class="amenidade reveal">
+            <span class="amenidade__num">02</span>
+            <span class="amenidade__icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32"><path d="M3 18c3-3 6-3 9 0s6 3 9 0 6-3 9 0M3 24c3-3 6-3 9 0s6 3 9 0 6-3 9 0"/></svg>
+            </span>
+            <p class="amenidade__label">Piscina</p>
+          </article>
+          <article class="amenidade reveal">
+            <span class="amenidade__num">03</span>
+            <span class="amenidade__icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="6"/><path d="M16 4v3M16 25v3M4 16h3M25 16h3M8 8l2 2M22 22l2 2M8 24l2-2M22 10l2-2"/></svg>
+            </span>
+            <p class="amenidade__label">Pátio externo</p>
+          </article>
+          <article class="amenidade reveal">
+            <span class="amenidade__num">04</span>
+            <span class="amenidade__icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32"><path d="M10 6h12v8a6 6 0 0 1-12 0z M10 14a4 4 0 1 1 0-8M22 14a4 4 0 0 0 0-8M14 22v4h4v-4"/></svg>
+            </span>
+            <p class="amenidade__label">Salão de festas com churrasqueira</p>
+          </article>
+          <article class="amenidade reveal">
+            <span class="amenidade__num">05</span>
+            <span class="amenidade__icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32"><rect x="4" y="13" width="6" height="6"/><rect x="22" y="13" width="6" height="6"/><rect x="10" y="15" width="12" height="2"/><path d="M2 13v6M30 13v6"/></svg>
+            </span>
+            <p class="amenidade__label">Academia</p>
+          </article>
+          <article class="amenidade reveal">
+            <span class="amenidade__num">06</span>
+            <span class="amenidade__icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32"><polygon points="16,4 19,12 28,12 21,18 24,27 16,22 8,27 11,18 4,12 13,12"/></svg>
+            </span>
+            <p class="amenidade__label">Sala de jogos</p>
+          </article>
+          <article class="amenidade reveal">
+            <span class="amenidade__num">07</span>
+            <span class="amenidade__icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32"><circle cx="11" cy="13" r="3"/><circle cx="21" cy="13" r="3"/><path d="M5 26c0-4 3-7 6-7M27 26c0-4-3-7-6-7M16 19v7"/></svg>
+            </span>
+            <p class="amenidade__label">Espaço kids</p>
+          </article>
+          <article class="amenidade reveal">
+            <span class="amenidade__num">08</span>
+            <span class="amenidade__icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32"><path d="M16 4c2 4 5 7 5 11a5 5 0 0 1-10 0c0-4 3-7 5-11zM10 24c4 4 8 4 12 0"/></svg>
+            </span>
+            <p class="amenidade__label">Sauna</p>
+          </article>
+          <article class="amenidade reveal">
+            <span class="amenidade__num">09</span>
+            <span class="amenidade__icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32"><path d="M4 16h24M4 16c0-4 3-8 8-8M28 16c0-4-3-8-8-8M12 24l4-4 4 4M16 20v6"/></svg>
+            </span>
+            <p class="amenidade__label">Box de praia individual</p>
+          </article>
+          <article class="amenidade reveal">
+            <span class="amenidade__num">10</span>
+            <span class="amenidade__icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32"><rect x="6" y="4" width="20" height="24" rx="2"/><path d="M11 9h10M11 14h10M11 19h10M16 24v.5"/></svg>
+            </span>
+            <p class="amenidade__label">Elevador de alto padrão</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== LOCALIZAÇÃO ========== -->
+    <section class="emp-localizacao" id="localizacao" aria-labelledby="localizacao-title">
+      <div class="emp-localizacao__grid">
+        <div class="emp-localizacao__text reveal">
+          <p class="eyebrow">Localização</p>
+          <h2 id="localizacao-title">Praia do Mariscal, <em class="italic-accent">Bombinhas.</em></h2>
+          <p>A Praia do Mariscal é uma das faixas mais preservadas da península de Bombinhas — areia clara, mata atlântica intacta, mar cristalino. O Arbor está a 90 metros do mar, em rua tranquila, voltado para o leste.</p>
+          <dl class="emp-localizacao__address">
+            <div>
+              <dt>Endereço</dt>
+              <dd>Rua Andaluzita — Praia do Mariscal, Bombinhas / SC</dd>
+            </div>
+            <div>
+              <dt>Distância do mar</dt>
+              <dd>Aproximadamente 90 m</dd>
+            </div>
+          </dl>
+          <p style="margin-top: var(--space-6);">
+            <a href="https://www.google.com/maps/search/?api=1&query=Rua+Andaluzita+Mariscal+Bombinhas+SC"
+               target="_blank" rel="noopener" class="btn-link">
+              Ver no Google Maps <span class="btn-link__arrow" aria-hidden="true"></span>
+            </a>
+          </p>
+        </div>
+
+        <figure class="emp-localizacao__media reveal">
+          <img src="assets/sources/arbor-residence/imagens-renderizadas/arbor-residence-insercao-01.webp"
+               alt="Inserção urbana do Arbor Residence em Praia do Mariscal, com mata atlântica e mar ao fundo."
+               loading="lazy" decoding="async">
+          <span class="emp-localizacao__pin" aria-hidden="true">HY</span>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ========== OBRA (Cronograma + Andamento) ========== -->
+    <section class="emp-cronograma" id="obra" aria-labelledby="obra-title">
+      <div class="emp-cronograma__inner">
+        <header class="emp-cronograma__head" id="cronograma">
+          <div>
+            <p class="eyebrow">Cronograma · atualizado em abril/2026</p>
+            <h2 id="obra-title">Obra avança <em class="italic-accent">no compasso da maré.</em></h2>
+          </div>
+          <div class="emp-cronograma__big">
+            <span class="emp-cronograma__big-num"><span data-cronograma-big="32">0</span><sup>%</sup></span>
+            <span class="emp-cronograma__big-label">Andamento geral</span>
+          </div>
+        </header>
+
+        <div class="cronograma__list">
+          <div class="cronograma__item" data-progress="100">
+            <span class="cronograma__item__name">Fundação</span>
+            <span class="cronograma__item__pct">100%</span>
+          </div>
+          <div class="cronograma__item" data-progress="65">
+            <span class="cronograma__item__name">Estrutura</span>
+            <span class="cronograma__item__pct">65%</span>
+          </div>
+          <div class="cronograma__item" data-progress="28">
+            <span class="cronograma__item__name">Vedações</span>
+            <span class="cronograma__item__pct">28%</span>
+          </div>
+          <div class="cronograma__item" data-progress="12">
+            <span class="cronograma__item__name">Instalações elétricas e hidráulicas</span>
+            <span class="cronograma__item__pct">12%</span>
+          </div>
+          <div class="cronograma__item" data-progress="5">
+            <span class="cronograma__item__name">Área de lazer</span>
+            <span class="cronograma__item__pct">5%</span>
+          </div>
+          <div class="cronograma__item" data-progress="0">
+            <span class="cronograma__item__name">Revestimentos</span>
+            <span class="cronograma__item__pct">0%</span>
+          </div>
+          <div class="cronograma__item" data-progress="0">
+            <span class="cronograma__item__name">Esquadrias</span>
+            <span class="cronograma__item__pct">0%</span>
+          </div>
+          <div class="cronograma__item" data-progress="0">
+            <span class="cronograma__item__name">Acabamentos</span>
+            <span class="cronograma__item__pct">0%</span>
+          </div>
+        </div>
+
+        <p class="emp-cronograma__caption">Entrega prevista · 2º semestre de 2027.</p>
+
+        <!-- Timeline de fotos do andamento -->
+        <div class="emp-obra-timeline" id="andamento" aria-label="Andamento da obra em fotos">
+          <div class="emp-obra-timeline__track" role="list" data-lenis-prevent data-obra-track>
+
+            <!-- Card-capa editorial — copy como primeiro item da timeline -->
+            <article class="obra-foto obra-foto--opener" role="listitem" aria-labelledby="andamento-title">
+              <div class="obra-foto--opener__inner">
+                <p class="eyebrow">Andamento · em fotos</p>
+                <h3 id="andamento-title">Etapas <em class="italic-accent">recentes.</em></h3>
+                <p class="obra-foto--opener__hint" aria-hidden="true">Role para ver o canteiro</p>
+              </div>
+            </article>
+
+            <article class="obra-foto" role="listitem">
+              <button class="obra-foto__btn" type="button"
+                      data-obra-trigger
+                      data-obra-src="assets/images/obra/obra-01.webp"
+                      data-obra-alt="Canteiro de obras com tapume instalado e movimentação inicial."
+                      data-obra-date="15 · mar · 2025"
+                      data-obra-empreendimento="Arbor Residence"
+                      data-obra-caption="Tapume instalado · início do canteiro"
+                      aria-label="Abrir foto: Arbor Residence, 15 de março de 2025, Tapume instalado">
+                Abrir foto
+              </button>
+              <figure class="obra-foto__media">
+                <img src="assets/images/obra/obra-01.webp"
+                     alt="Canteiro de obras com tapume instalado e movimentação inicial." loading="lazy" decoding="async">
+                <p class="obra-foto__date">15 · mar · 2025</p>
+              </figure>
+              <div class="obra-foto__meta">
+                <p class="obra-foto__title">Arbor Residence</p>
+                <p class="obra-foto__sub">Tapume e canteiro · início</p>
+              </div>
+            </article>
+
+            <article class="obra-foto" role="listitem">
+              <button class="obra-foto__btn" type="button"
+                      data-obra-trigger
+                      data-obra-src="assets/images/obra/obra-02.webp"
+                      data-obra-alt="Escavação e preparação do terreno."
+                      data-obra-date="08 · abr · 2025"
+                      data-obra-empreendimento="Arbor Residence"
+                      data-obra-caption="Escavação e nivelamento do terreno"
+                      aria-label="Abrir foto: Arbor Residence, 8 de abril de 2025, Escavação">
+                Abrir foto
+              </button>
+              <figure class="obra-foto__media">
+                <img src="assets/images/obra/obra-02.webp"
+                     alt="Escavação e preparação do terreno." loading="lazy" decoding="async">
+                <p class="obra-foto__date">08 · abr · 2025</p>
+              </figure>
+              <div class="obra-foto__meta">
+                <p class="obra-foto__title">Arbor Residence</p>
+                <p class="obra-foto__sub">Escavação e nivelamento</p>
+              </div>
+            </article>
+
+            <article class="obra-foto" role="listitem">
+              <button class="obra-foto__btn" type="button"
+                      data-obra-trigger
+                      data-obra-src="assets/images/obra/obra-03.webp"
+                      data-obra-alt="Estrutura da fundação concluída."
+                      data-obra-date="22 · mai · 2025"
+                      data-obra-empreendimento="Arbor Residence"
+                      data-obra-caption="Fundação concluída · 100%"
+                      aria-label="Abrir foto: Arbor Residence, 22 de maio de 2025, Fundação concluída">
+                Abrir foto
+              </button>
+              <figure class="obra-foto__media">
+                <img src="assets/images/obra/obra-03.webp"
+                     alt="Estrutura da fundação concluída." loading="lazy" decoding="async">
+                <p class="obra-foto__date">22 · mai · 2025</p>
+              </figure>
+              <div class="obra-foto__meta">
+                <p class="obra-foto__title">Arbor Residence</p>
+                <p class="obra-foto__sub">Fundação · 100%</p>
+              </div>
+            </article>
+
+            <article class="obra-foto" role="listitem">
+              <button class="obra-foto__btn" type="button"
+                      data-obra-trigger
+                      data-obra-src="assets/images/obra/obra-04.webp"
+                      data-obra-alt="Estrutura do primeiro pavimento em concreto."
+                      data-obra-date="30 · jul · 2025"
+                      data-obra-empreendimento="Arbor Residence"
+                      data-obra-caption="Estrutura · 1º pavimento"
+                      aria-label="Abrir foto: Arbor Residence, 30 de julho de 2025, Estrutura primeiro pavimento">
+                Abrir foto
+              </button>
+              <figure class="obra-foto__media">
+                <img src="assets/images/obra/obra-04.webp"
+                     alt="Estrutura do primeiro pavimento em concreto." loading="lazy" decoding="async">
+                <p class="obra-foto__date">30 · jul · 2025</p>
+              </figure>
+              <div class="obra-foto__meta">
+                <p class="obra-foto__title">Arbor Residence</p>
+                <p class="obra-foto__sub">Estrutura · 1º pavimento</p>
+              </div>
+            </article>
+
+            <article class="obra-foto" role="listitem">
+              <button class="obra-foto__btn" type="button"
+                      data-obra-trigger
+                      data-obra-src="assets/images/obra/obra-05.webp"
+                      data-obra-alt="Estrutura do segundo pavimento em andamento."
+                      data-obra-date="18 · set · 2025"
+                      data-obra-empreendimento="Arbor Residence"
+                      data-obra-caption="Estrutura · 2º pavimento"
+                      aria-label="Abrir foto: Arbor Residence, 18 de setembro de 2025, Estrutura segundo pavimento">
+                Abrir foto
+              </button>
+              <figure class="obra-foto__media">
+                <img src="assets/images/obra/obra-05.webp"
+                     alt="Estrutura do segundo pavimento em andamento." loading="lazy" decoding="async">
+                <p class="obra-foto__date">18 · set · 2025</p>
+              </figure>
+              <div class="obra-foto__meta">
+                <p class="obra-foto__title">Arbor Residence</p>
+                <p class="obra-foto__sub">Estrutura · 2º pavimento</p>
+              </div>
+            </article>
+
+            <article class="obra-foto" role="listitem">
+              <button class="obra-foto__btn" type="button"
+                      data-obra-trigger
+                      data-obra-src="assets/images/obra/obra-07.webp"
+                      data-obra-alt="Estrutura do terceiro pavimento em andamento."
+                      data-obra-date="04 · nov · 2025"
+                      data-obra-empreendimento="Arbor Residence"
+                      data-obra-caption="Estrutura · 3º pavimento"
+                      aria-label="Abrir foto: Arbor Residence, 4 de novembro de 2025, Estrutura terceiro pavimento">
+                Abrir foto
+              </button>
+              <figure class="obra-foto__media">
+                <img src="assets/images/obra/obra-07.webp"
+                     alt="Estrutura do terceiro pavimento em andamento." loading="lazy" decoding="async">
+                <p class="obra-foto__date">04 · nov · 2025</p>
+              </figure>
+              <div class="obra-foto__meta">
+                <p class="obra-foto__title">Arbor Residence</p>
+                <p class="obra-foto__sub">Estrutura · 3º pavimento</p>
+              </div>
+            </article>
+
+            <article class="obra-foto" role="listitem">
+              <button class="obra-foto__btn" type="button"
+                      data-obra-trigger
+                      data-obra-src="assets/images/obra/obra-08.webp"
+                      data-obra-alt="Estrutura do quarto pavimento em andamento."
+                      data-obra-date="14 · jan · 2026"
+                      data-obra-empreendimento="Arbor Residence"
+                      data-obra-caption="Estrutura · 4º pavimento"
+                      aria-label="Abrir foto: Arbor Residence, 14 de janeiro de 2026, Estrutura quarto pavimento">
+                Abrir foto
+              </button>
+              <figure class="obra-foto__media">
+                <img src="assets/images/obra/obra-08.webp"
+                     alt="Estrutura do quarto pavimento em andamento." loading="lazy" decoding="async">
+                <p class="obra-foto__date">14 · jan · 2026</p>
+              </figure>
+              <div class="obra-foto__meta">
+                <p class="obra-foto__title">Arbor Residence</p>
+                <p class="obra-foto__sub">Estrutura · 4º pavimento</p>
+              </div>
+            </article>
+
+            <article class="obra-foto" role="listitem">
+              <button class="obra-foto__btn" type="button"
+                      data-obra-trigger
+                      data-obra-src="assets/images/obra/obra-09.webp"
+                      data-obra-alt="Estrutura do quinto pavimento e início das vedações."
+                      data-obra-date="12 · mar · 2026"
+                      data-obra-empreendimento="Arbor Residence"
+                      data-obra-caption="Estrutura · 5º pavimento · vedações iniciadas"
+                      aria-label="Abrir foto: Arbor Residence, 12 de março de 2026, Estrutura quinto pavimento e vedações">
+                Abrir foto
+              </button>
+              <figure class="obra-foto__media">
+                <img src="assets/images/obra/obra-09.webp"
+                     alt="Estrutura do quinto pavimento e início das vedações." loading="lazy" decoding="async">
+                <p class="obra-foto__date">12 · mar · 2026</p>
+              </figure>
+              <div class="obra-foto__meta">
+                <p class="obra-foto__title">Arbor Residence</p>
+                <p class="obra-foto__sub">5º pavimento · vedações</p>
+              </div>
+            </article>
+
+            <article class="obra-foto" role="listitem">
+              <button class="obra-foto__btn" type="button"
+                      data-obra-trigger
+                      data-obra-src="assets/images/obra/obra-10.webp"
+                      data-obra-alt="Estado atual da obra com 65% concluído."
+                      data-obra-date="30 · abr · 2026"
+                      data-obra-empreendimento="Arbor Residence"
+                      data-obra-caption="Estrutura · 65% · vedações em andamento"
+                      aria-label="Abrir foto: Arbor Residence, 30 de abril de 2026, Estrutura 65 porcento">
+                Abrir foto
+              </button>
+              <figure class="obra-foto__media">
+                <img src="assets/images/obra/obra-10.webp"
+                     alt="Estado atual da obra com 65% concluído." loading="lazy" decoding="async">
+                <p class="obra-foto__date">30 · abr · 2026</p>
+              </figure>
+              <div class="obra-foto__meta">
+                <p class="obra-foto__title">Arbor Residence</p>
+                <p class="obra-foto__sub">Estrutura · 65% · vedações</p>
+              </div>
+            </article>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CTA ========== -->
+    <section class="emp-cta" id="cta" aria-labelledby="cta-title">
+      <div class="emp-cta__inner">
+        <p class="eyebrow eyebrow--no-line">Próximo passo</p>
+        <h2 id="cta-title">Vamos <em class="italic-accent">visitar?</em></h2>
+        <p class="lede">A obra abre para visitas guiadas com agendamento. Diga sua disponibilidade que a gente combina o melhor horário.</p>
+        <div class="emp-cta__actions">
+          <a href="contato.html" class="btn btn--primary btn--icon-arrow">Agendar visita</a>
+          <a href="assets/sources/arbor-residence/BookDigital-Arbor-Residence.pdf" class="btn btn--ghost btn--icon-arrow" target="_blank" rel="noopener">Baixar book digital</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <span data-brand-signature aria-hidden="true"></span>
+          <p>Construímos endereços para o tempo de quem desacelera. Litoral catarinense, desde sempre.</p>
+        </div>
+        <div class="footer__col">
+          <h4>Empreendimentos</h4>
+          <ul>
+            <li><a href="empreendimento.html" aria-current="page">Arbor Residence</a></li>
+            <li><a href="index.html#emp-piemonte">Piemonte Residence</a></li>
+            <li><a href="index.html#emp-serenita">Serenitá</a></li>
+            <li><a href="index.html#emp-tramonto">Tramonto del Mare</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Navegação</h4>
+          <ul>
+            <li><a href="index.html">Início</a></li>
+            <li><a href="empreendimento.html">Arbor</a></li>
+            <li><a href="contato.html">Contato</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Contato</h4>
+          <ul>
+            <li><a href="mailto:contato@hyempreendimentos.com.br">contato@hyempreendimentos.com.br</a></li>
+            <li><a href="tel:+5547999999999">+55 (47) 9 9999-9999</a></li>
+            <li><a href="https://wa.me/5547999999999" target="_blank" rel="noopener">WhatsApp</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© <span id="year">2026</span> HY Empreendimentos · CNPJ XX.XXX.XXX/0001-XX</span>
+        <span>Litoral · Santa Catarina · Brasil</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========== LIGHTBOX OBRA ========== -->
+  <div class="obra-lightbox" data-obra-lightbox role="dialog" aria-modal="true" aria-labelledby="obra-lb-title" hidden>
+    <header class="obra-lightbox__header">
+      <p id="obra-lb-title" class="obra-lightbox__title">Andamento da obra</p>
+      <button class="obra-lightbox__close" type="button" data-obra-close aria-label="Fechar galeria de obra (Esc)">
+        <span aria-hidden="true"></span>
+      </button>
+    </header>
+
+    <div class="obra-lightbox__stage">
+      <button class="obra-lightbox__nav obra-lightbox__nav--prev" type="button" data-obra-prev aria-label="Foto anterior">
+        <span aria-hidden="true"></span>
+      </button>
+      <figure class="obra-lightbox__figure" data-obra-figure>
+        <img data-obra-img src="" alt="">
+      </figure>
+      <button class="obra-lightbox__nav obra-lightbox__nav--next" type="button" data-obra-next aria-label="Próxima foto">
+        <span aria-hidden="true"></span>
+      </button>
+    </div>
+
+    <footer class="obra-lightbox__footer">
+      <div class="obra-lightbox__meta">
+        <p class="obra-lightbox__date" data-obra-date></p>
+        <p class="obra-lightbox__caption" data-obra-caption></p>
+      </div>
+      <div>
+        <p class="obra-lightbox__counter" data-obra-counter aria-live="polite"></p>
+        <p class="obra-lightbox__hint" aria-hidden="true">← → navega · Esc fecha</p>
+      </div>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+  <script src="assets/js/empreendimento.js" defer></script>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

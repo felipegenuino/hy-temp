@@ -1,0 +1,886 @@
+/* ============================================================
+   HY · ALTERNATIVA-1 — HOME
+   Hero · Manifesto alternado · Slider horizontal · Bairros · CTA
+   ============================================================ */
+
+/* ============================================================
+   1. HERO — fullbleed editorial
+   ============================================================ */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: 1fr;
+  align-items: end;
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--color-cream);
+}
+.hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: var(--color-teal-deep);
+  overflow: hidden;
+}
+.hero__video, .hero__poster {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ========== MOSAICO TILTED COM PARALLAX — estilo Springs ========== */
+.hero__mosaic {
+  position: absolute;
+  /* expande generosamente pra que tiles rotacionados cubram os cantos */
+  inset: -25%;
+  z-index: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(8px, 1vw, 18px);
+  transform: rotate(-12deg);
+  transform-origin: center center;
+  /* esconde overflow vertical das colunas em movimento */
+  overflow: hidden;
+}
+.hero__col {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, 1vw, 18px);
+  will-change: transform;
+}
+.hero__tile {
+  width: 100%;
+  /* aspect ratio retrato — uniformidade visual */
+  aspect-ratio: 4 / 5;
+  background-size: cover;
+  background-position: center;
+  background-color: var(--color-graphite);
+  flex-shrink: 0;
+  /* dessaturação + escurecimento sutil pra unificar tiles no mood verde */
+  filter: saturate(0.88) brightness(0.72);
+}
+
+/* Movimento parallax contínuo: col 1 e 3 sobem, col 2 desce.
+   Como duplicamos o conteúdo, animação vai de 0 → -50% (loop seamless). */
+@keyframes col-up {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-50%); }
+}
+@keyframes col-down {
+  from { transform: translateY(-50%); }
+  to   { transform: translateY(0); }
+}
+.hero__col--up   { animation: col-up   300s linear infinite; }
+.hero__col--down { animation: col-down 300s linear infinite; }
+
+/* Mobile: ainda 3 colunas mas rotação mais sutil e velocidade mais lenta */
+@media (max-width: 759px) {
+  .hero__mosaic { transform: rotate(-8deg); inset: -30%; gap: 8px; }
+  .hero__col--up   { animation-duration: 360s; }
+  .hero__col--down { animation-duration: 360s; }
+}
+
+/* Acessibilidade: pausa o movimento se o user pediu */
+@media (prefers-reduced-motion: reduce) {
+  .hero__mosaic { transform: none; }
+  .hero__col--up, .hero__col--down { animation: none; }
+}
+
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    /* Foco editorial: ellipse escura cobrindo o quadrante onde fica o texto.
+       Dá legibilidade sem virar uma "caixa" — o gradient se dissolve no mosaico. */
+    radial-gradient(ellipse 75% 85% at 28% 70%,
+      rgba(10, 10, 10, 0.65) 0%,
+      rgba(10, 10, 10, 0.40) 35%,
+      transparent 65%),
+    /* tonalização verde editorial — dá unidade ao mosaico */
+    linear-gradient(115deg,
+      rgba(26, 45, 41, 0.70) 0%,
+      rgba(26, 45, 41, 0.45) 45%,
+      rgba(26, 45, 41, 0.35) 75%,
+      rgba(26, 45, 41, 0.60) 100%),
+    /* peso vertical pra base e topo */
+    linear-gradient(180deg,
+      rgba(10, 10, 10, 0.55) 0%,
+      rgba(10, 10, 10, 0.15) 30%,
+      rgba(10, 10, 10, 0.35) 65%,
+      rgba(10, 10, 10, 0.90) 100%);
+}
+.hero__content {
+  position: relative;
+  z-index: 2;
+  padding-top: var(--header-height);
+  padding-bottom: clamp(4rem, 8vh, 8rem);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+  align-content: end;
+  /* halo sutil pra reforçar leitura sem virar drop-shadow agressivo */
+  text-shadow: 0 1px 24px rgba(0, 0, 0, 0.55);
+}
+.hero__eyebrow,
+.hero__headline,
+.hero__lede,
+.hero__cta {
+  opacity: 0;
+  transform: translateY(40px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero__eyebrow, .hero__headline, .hero__lede, .hero__cta {
+    opacity: 1; transform: none;
+  }
+}
+
+.hero__headline {
+  max-width: 18ch;
+  margin: 0;
+}
+.hero__headline em {
+  font-style: italic;
+  font-weight: var(--fw-extralight);
+  color: var(--color-bege);
+}
+.hero__lede {
+  max-width: 56ch;
+  color: var(--color-cream);
+  opacity: 0.85;
+}
+.hero__cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+
+.hero__scroll {
+  position: absolute;
+  bottom: clamp(20px, 3vh, 40px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  width: 28px;
+  height: 56px;
+  border: 1px solid var(--color-bege);
+  border-radius: var(--radius-pill);
+  display: grid;
+  place-items: center;
+  opacity: 0.8;
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+.hero__scroll:hover { opacity: 1; }
+.hero__scroll span {
+  display: block;
+  width: 2px;
+  height: 8px;
+  background: var(--color-bege);
+  border-radius: var(--radius-pill);
+  animation: scroll-pulse 2.4s var(--ease-cinema) infinite;
+}
+@keyframes scroll-pulse {
+  0%   { transform: translateY(-12px); opacity: 0; }
+  40%  { opacity: 1; }
+  80%  { transform: translateY(12px); opacity: 0; }
+  100% { transform: translateY(12px); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero__scroll span { animation: none; }
+}
+
+/* ============================================================
+   2. MANIFESTO — storytelling com parallax (estilo Springs)
+   ============================================================ */
+.manifesto {
+  background: var(--color-graphite);
+  color: var(--color-cream);
+  padding: 0; /* o stack ocupa o espaço; cada chapter tem sua altura */
+}
+
+/* ===== Sticky Stack — sections cobrindo umas às outras =====
+   Cada chapter é sticky top:0 com background opaco. Conforme scroll,
+   o próximo chapter sobe naturalmente cobrindo o anterior (DOM order).
+   Sem GSAP — efeito 100% CSS. */
+.manifesto-stack {
+  position: relative;
+}
+
+.manifesto-chapter {
+  position: sticky;
+  top: 0;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: stretch;
+  background: var(--color-graphite);
+  overflow: hidden;
+}
+
+/* Backgrounds levemente diferentes para reforçar a sensação de camadas */
+.manifesto-chapter:nth-child(1) { background: var(--color-graphite); }
+.manifesto-chapter:nth-child(2) { background: #1a1a1a; }
+.manifesto-chapter:nth-child(3) { background: #141414; }
+.manifesto-chapter:nth-child(4) { background: #0e0e0e; }
+
+/* Alterna lados: par tem foto à esquerda, texto à direita */
+.manifesto-chapter:nth-child(even) .manifesto-chapter__text { order: 2; justify-self: start; }
+.manifesto-chapter:nth-child(even) .manifesto-chapter__media { order: 1; }
+
+/* INTRO — display-l, eyebrow superior com respiro extra */
+.manifesto-chapter--intro .manifesto-chapter__text h2 {
+  font-size: var(--fs-display-l);
+  font-weight: var(--fw-extralight);
+  letter-spacing: var(--tracking-tighter);
+  line-height: 1.0;
+}
+.manifesto-chapter--intro .manifesto-chapter__text h2 em {
+  font-style: italic;
+  color: var(--color-bege);
+  font-weight: var(--fw-extralight);
+}
+.manifesto-chapter--intro .manifesto-chapter__text .lede {
+  font-size: var(--fs-body-l);
+  line-height: var(--lh-relaxed);
+  color: var(--text-secondary);
+  max-width: 48ch;
+}
+
+.manifesto-chapter__text {
+  display: grid;
+  align-content: center;
+  gap: var(--space-5);
+  padding: 0 clamp(2rem, 6vw, 6rem);
+  max-width: 56ch;
+  justify-self: end;
+  align-self: center;
+}
+
+.manifesto-chapter__text h3 {
+  font-size: var(--fs-display-m);
+  font-weight: var(--fw-extralight);
+  letter-spacing: var(--tracking-tighter);
+  line-height: 1.0;
+}
+.manifesto-chapter__text h3 em {
+  font-style: italic;
+  color: var(--color-bege);
+  font-weight: var(--fw-extralight);
+}
+.manifesto-chapter__text p {
+  font-size: var(--fs-body-l);
+  line-height: var(--lh-relaxed);
+  color: var(--text-secondary);
+  max-width: 48ch;
+}
+
+.manifesto-chapter__media {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  height: 100vh;
+}
+.manifesto-chapter__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.04);
+}
+
+/* Mobile: empilhar (1 coluna), desliga sticky */
+@media (max-width: 759px) {
+  .manifesto-chapter {
+    position: relative;
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+  .manifesto-chapter:nth-child(even) .manifesto-chapter__text { order: initial; justify-self: stretch; }
+  .manifesto-chapter:nth-child(even) .manifesto-chapter__media { order: initial; }
+  .manifesto-chapter__text {
+    padding: clamp(3rem, 8vw, 5rem) var(--container-pad);
+    justify-self: stretch;
+    max-width: none;
+  }
+  .manifesto-chapter__media {
+    aspect-ratio: 4/5;
+    height: auto;
+  }
+}
+
+/* Reduced motion: desliga sticky — fluxo natural */
+@media (prefers-reduced-motion: reduce) {
+  .manifesto-chapter { position: relative; min-height: auto; }
+  .manifesto-chapter__media img { transform: none; }
+}
+
+/* ============================================================
+   2.5 BIOFILIA — Sticky Stack de 4 blocos full-bleed
+   Estilo distinto do manifesto: imagem ocupa todo o bloco,
+   texto sobre overlay. Cada bloco é sticky e cobre o anterior.
+   ============================================================ */
+.biofilia {
+  background: var(--color-teal-deep);
+  color: var(--color-cream);
+  padding: 0;
+  position: relative;
+  isolation: isolate;
+}
+
+.biofilia-stack {
+  position: relative;
+}
+
+.biofilia-block {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  display: grid;
+  align-items: end;
+  isolation: isolate;
+}
+
+.biofilia-block__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.biofilia-block__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.05);
+}
+.biofilia-block__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(180deg,
+      rgba(10, 20, 18, 0.30) 0%,
+      rgba(10, 20, 18, 0.10) 35%,
+      rgba(10, 20, 18, 0.55) 75%,
+      rgba(10, 20, 18, 0.85) 100%);
+}
+
+.biofilia-block__content {
+  position: relative;
+  z-index: 2;
+  padding: clamp(3rem, 8vw, 8rem) clamp(2rem, 6vw, 6rem);
+  max-width: 800px;
+  display: grid;
+  gap: var(--space-5);
+  text-shadow: 0 1px 32px rgba(0, 0, 0, 0.4);
+}
+
+.biofilia-block__title {
+  font-size: var(--fs-display-l);
+  font-weight: var(--fw-extralight);
+  letter-spacing: var(--tracking-tighter);
+  line-height: 1.0;
+  max-width: 14ch;
+}
+.biofilia-block__title em {
+  font-style: italic;
+  color: var(--color-bege);
+  font-weight: var(--fw-extralight);
+}
+.biofilia-block__lede {
+  font-size: var(--fs-body-l);
+  line-height: var(--lh-relaxed);
+  color: var(--color-cream);
+  max-width: 56ch;
+  opacity: 0.92;
+}
+
+.biofilia-block__quote {
+  font-size: clamp(1.5rem, 3vw, 2.75rem);
+  font-weight: var(--fw-light);
+  line-height: 1.15;
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-cream);
+  margin: 0;
+  max-width: 22ch;
+  text-wrap: balance;
+}
+.biofilia-block__quote em {
+  font-style: italic;
+  color: var(--color-bege);
+  font-weight: var(--fw-light);
+}
+
+@media (max-width: 759px) {
+  .biofilia-block { position: relative; height: auto; min-height: 80vh; }
+  .biofilia-block__content {
+    padding: clamp(3rem, 10vw, 5rem) var(--container-pad);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .biofilia-block { position: relative; height: auto; min-height: 100vh; }
+}
+
+/* ============================================================
+   3. SLIDER HORIZONTAL — pin scroll fullscreen
+   ============================================================ */
+.empreendimentos {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-black);
+}
+
+/* Slide editorial de abertura (sem foto, fundo escuro com gradient sutil)
+   Capa compacta: conteúdo menor, centralizado vertical e horizontalmente. */
+.empreendimento-slide--intro {
+  background: var(--color-black);
+  /* override do align-items: end pra centralizar verticalmente o conteúdo */
+  align-items: center;
+  justify-items: center;
+}
+.empreendimento-slide__intro-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse at 80% 20%, rgba(199, 178, 153, 0.08), transparent 55%),
+    radial-gradient(ellipse at 20% 90%, rgba(53, 98, 89, 0.18), transparent 60%);
+  pointer-events: none;
+}
+.empreendimento-slide__inner--intro {
+  max-width: 560px;
+  padding: clamp(2rem, 4vw, 3rem);
+  align-self: center;
+  justify-self: center;
+  text-align: left;
+  gap: var(--space-4);
+}
+.empreendimento-slide__title--intro {
+  font-size: var(--fs-display-l);
+  letter-spacing: var(--tracking-tighter);
+  line-height: 0.98;
+  max-width: 14ch;
+}
+.empreendimento-slide__inner--intro .empreendimento-slide__lede {
+  font-size: var(--fs-body-m);
+  max-width: 44ch;
+}
+.empreendimento-slide__intro-hint {
+  margin-top: var(--space-4);
+  font-size: var(--fs-overline);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--color-bege);
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  opacity: 0.75;
+}
+.empreendimento-slide__intro-hint::after {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: currentColor;
+  animation: hint-arrow 2s var(--ease-cinema) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .empreendimento-slide__intro-hint::after { animation: none; }
+}
+
+.empreendimentos__viewport {
+  position: relative;
+  overflow: hidden;
+  height: 100vh;
+  height: 100dvh;
+  padding-top: calc(var(--header-height) + var(--space-6));
+  padding-bottom: calc(var(--header-height) - var(--space-2));
+  box-sizing: border-box;
+}
+.empreendimentos__track {
+  display: flex;
+  height: 100%;
+  will-change: transform;
+}
+@media (max-width: 759px) {
+  /* mobile: scroll horizontal nativo, sem pin (mais previsível) */
+  .empreendimentos__viewport {
+    height: auto;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding-top: calc(var(--header-height) + var(--space-3));
+    padding-bottom: var(--space-6);
+  }
+  .empreendimentos__track {
+    height: 80vh;
+    min-height: 560px;
+  }
+  .empreendimento-slide {
+    scroll-snap-align: start;
+  }
+}
+
+/* Hint sutil "role para explorar" — desktop apenas */
+.empreendimentos__hint {
+  position: absolute;
+  bottom: clamp(16px, 2.5vh, 32px);
+  right: var(--container-pad);
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--fs-overline);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--color-bege);
+  pointer-events: none;
+  opacity: 0.75;
+}
+.empreendimentos__hint::after {
+  content: "";
+  display: block;
+  width: 28px;
+  height: 1px;
+  background: currentColor;
+  animation: hint-arrow 2s var(--ease-cinema) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .empreendimentos__hint::after { animation: none; }
+}
+@media (max-width: 759px) {
+  .empreendimentos__hint { display: none; }
+}
+@keyframes hint-arrow {
+  0%, 100% { transform: translateX(0); opacity: 0.6; }
+  50%      { transform: translateX(8px); opacity: 1; }
+}
+
+.empreendimento-slide {
+  position: relative;
+  flex: 0 0 100vw;
+  width: 100vw;
+  height: 100%;
+  display: grid;
+  align-items: end;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--color-cream);
+}
+.empreendimento-slide__media {
+  position: absolute; inset: 0; z-index: 0;
+}
+.empreendimento-slide__media img {
+  width: 100%; height: 100%; object-fit: cover;
+  transform: scale(1.06);
+}
+.empreendimento-slide__overlay {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(105deg,
+      rgba(10,10,10,0.65) 0%,
+      rgba(10,10,10,0.30) 45%,
+      rgba(10,10,10,0.10) 70%,
+      rgba(10,10,10,0.60) 100%);
+}
+.empreendimento-slide__inner {
+  position: relative;
+  z-index: 2;
+  padding: clamp(3rem, 8vw, 8rem) var(--container-pad);
+  max-width: 720px;
+  display: grid;
+  gap: var(--space-5);
+}
+.empreendimento-slide__num {
+  font-size: var(--fs-overline);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--color-bege);
+  display: inline-flex;
+  gap: 12px;
+  align-items: center;
+}
+.empreendimento-slide__num::before {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: currentColor;
+}
+.empreendimento-slide__title {
+  font-size: var(--fs-display-xl);
+  font-weight: var(--fw-extralight);
+  letter-spacing: var(--tracking-tighter);
+  line-height: 0.95;
+}
+.empreendimento-slide__title em {
+  font-style: italic;
+  font-weight: var(--fw-extralight);
+  color: var(--color-bege);
+}
+.empreendimento-slide__lede {
+  font-size: var(--fs-body-l);
+  max-width: 48ch;
+  color: var(--color-cream);
+  opacity: 0.88;
+  line-height: var(--lh-relaxed);
+}
+.empreendimento-slide__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+  font-size: var(--fs-caption);
+  color: var(--color-bege);
+  letter-spacing: var(--tracking-wide);
+  margin-top: var(--space-2);
+}
+.empreendimento-slide__meta dt {
+  font-size: var(--fs-overline);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+.empreendimento-slide__meta dd { margin: 0; }
+.empreendimento-slide__cta { margin-top: var(--space-4); }
+
+/* progress dos slides — desktop fica no bottom */
+.empreendimentos__progress {
+  position: absolute;
+  bottom: clamp(20px, 4vh, 40px);
+  left: var(--container-pad);
+  right: var(--container-pad);
+  z-index: 3;
+  display: flex;
+  gap: 12px;
+  pointer-events: none;
+}
+@media (max-width: 759px) {
+  .empreendimentos__progress { display: none; }
+}
+.empreendimentos__dot {
+  flex: 1 1 0;
+  height: 1px;
+  background: rgba(254, 251, 232, 0.18);
+  position: relative;
+  overflow: hidden;
+}
+.empreendimentos__dot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-cream);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+.empreendimentos__dot.is-active::before { transform: scaleX(1); }
+.empreendimentos__dot.is-passed::before { transform: scaleX(1); }
+
+/* ============================================================
+   4. GEOGRAFIA — Sticky Stack (mesmo padrão do manifesto)
+   ============================================================ */
+.bairros {
+  background: var(--color-graphite);
+  color: var(--color-cream);
+  padding: 0;
+}
+
+.bairros-stack {
+  position: relative;
+}
+
+.bairro-chapter {
+  position: sticky;
+  top: 0;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: stretch;
+  background: var(--color-graphite);
+  overflow: hidden;
+}
+
+.bairro-chapter:nth-child(1) { background: var(--color-graphite); }
+.bairro-chapter:nth-child(2) { background: #161616; }
+.bairro-chapter:nth-child(3) { background: #111111; }
+
+/* Alterna lados */
+.bairro-chapter:nth-child(even) .bairro-chapter__text { order: 2; justify-self: start; }
+.bairro-chapter:nth-child(even) .bairro-chapter__media { order: 1; }
+
+.bairro-chapter__text {
+  display: grid;
+  align-content: center;
+  gap: var(--space-5);
+  padding: 0 clamp(2rem, 6vw, 6rem);
+  max-width: 56ch;
+  justify-self: end;
+  align-self: center;
+}
+
+.bairro-chapter__text h3 {
+  font-size: var(--fs-display-m);
+  font-weight: var(--fw-extralight);
+  letter-spacing: var(--tracking-tighter);
+  line-height: 1.0;
+}
+.bairro-chapter__text h3 em {
+  font-style: italic;
+  color: var(--color-bege);
+  font-weight: var(--fw-extralight);
+}
+.bairro-chapter__text p {
+  font-size: var(--fs-body-l);
+  line-height: var(--lh-relaxed);
+  color: var(--text-secondary);
+  max-width: 48ch;
+}
+
+/* Intro chapter — display-l no h2 */
+.bairro-chapter--intro .bairro-chapter__text h2 {
+  font-size: var(--fs-display-l);
+  font-weight: var(--fw-extralight);
+  letter-spacing: var(--tracking-tighter);
+  line-height: 1.0;
+}
+.bairro-chapter--intro .bairro-chapter__text h2 em {
+  font-style: italic;
+  color: var(--color-bege);
+  font-weight: var(--fw-extralight);
+}
+.bairro-chapter--intro .bairro-chapter__text .lede {
+  color: var(--text-secondary);
+  max-width: 48ch;
+}
+
+.bairro-chapter__media {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  height: 100vh;
+}
+.bairro-chapter__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.04);
+}
+
+.bairro-chapter__stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--border-subtle);
+}
+.bairro-chapter__stats dt {
+  font-size: var(--fs-overline);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+.bairro-chapter__stats dd {
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-extralight);
+  margin: 0;
+}
+
+@media (max-width: 759px) {
+  .bairro-chapter {
+    position: relative;
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+  .bairro-chapter:nth-child(even) .bairro-chapter__text { order: initial; justify-self: stretch; }
+  .bairro-chapter:nth-child(even) .bairro-chapter__media { order: initial; }
+  .bairro-chapter__text {
+    padding: clamp(3rem, 8vw, 5rem) var(--container-pad);
+    justify-self: stretch;
+    max-width: none;
+  }
+  .bairro-chapter__media {
+    aspect-ratio: 4/5;
+    height: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bairro-chapter { position: relative; min-height: auto; }
+  .bairro-chapter__media img { transform: none; }
+}
+
+/* ============================================================
+   5. CTA FINAL — fullbleed
+   ============================================================ */
+.cta-final {
+  position: relative;
+  padding: clamp(6rem, 14vw, 14rem) var(--container-pad);
+  background: var(--color-teal-deep);
+  color: var(--color-cream);
+  overflow: hidden;
+  isolation: isolate;
+}
+.cta-final::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at top right, rgba(199, 178, 153, 0.15), transparent 60%),
+    radial-gradient(ellipse at bottom left, rgba(53, 98, 89, 0.5), transparent 70%);
+  z-index: 0;
+}
+.cta-final__inner {
+  position: relative;
+  z-index: 1;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  display: grid;
+  gap: var(--space-8);
+  text-align: center;
+  justify-items: center;
+}
+.cta-final h2 {
+  font-size: var(--fs-display-xxl);
+  font-weight: var(--fw-extralight);
+  letter-spacing: var(--tracking-tightest);
+  line-height: 0.92;
+  max-width: 14ch;
+}
+.cta-final h2 em {
+  font-style: italic; color: var(--color-bege); font-weight: var(--fw-extralight);
+}
+.cta-final p { color: var(--color-bege); max-width: 50ch; }
+.cta-final__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  justify-content: center;
+  margin-top: var(--space-4);
+}
+
+/* ============================================================
+   6. NUMBERS / hero secondary (legenda do scroll)
+   ============================================================ */
+.hero__hint {
+  position: absolute;
+  bottom: clamp(20px, 3vh, 40px);
+  right: var(--container-pad);
+  z-index: 3;
+  font-size: var(--fs-caption);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--color-bege);
+  display: none;
+}
+@media (min-width: 760px) {
+  .hero__hint { display: block; }
+}

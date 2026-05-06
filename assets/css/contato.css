@@ -1,0 +1,677 @@
+/* ============================================================
+   HY · ALTERNATIVA-1 — CONTATO
+   Hero quieto · form acessível · cards de info
+   ============================================================ */
+
+/* ============================================================
+   1. HERO QUIETO — sem foto dominante, só tipografia
+   ============================================================ */
+.contato-hero {
+  position: relative;
+  min-height: 80vh;
+  min-height: 80dvh;
+  padding: var(--header-height) var(--container-pad) clamp(4rem, 8vw, 8rem);
+  background: var(--color-graphite);
+  color: var(--color-cream);
+  display: grid;
+  align-items: end;
+  overflow: hidden;
+  isolation: isolate;
+}
+.contato-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 80% 20%, rgba(53, 98, 89, 0.18), transparent 60%),
+    radial-gradient(ellipse at 10% 90%, rgba(199, 178, 153, 0.08), transparent 70%);
+  z-index: 0;
+}
+.contato-hero__inner {
+  position: relative;
+  z-index: 1;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  width: 100%;
+  display: grid;
+  gap: var(--space-6);
+}
+.contato-hero__index {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: var(--fs-overline);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--color-bege);
+  opacity: 0.7;
+  margin-bottom: var(--space-4);
+}
+.contato-hero__index span:first-child {
+  width: 36px;
+  height: 1px;
+  background: currentColor;
+  display: inline-block;
+}
+.contato-hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  padding-top: var(--space-6);
+  margin-top: var(--space-4);
+  border-top: 1px solid var(--border-subtle);
+  font-size: var(--fs-overline);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.contato-hero h1 {
+  font-size: var(--fs-display-xxl);
+  font-weight: var(--fw-extralight);
+  letter-spacing: var(--tracking-tightest);
+  line-height: 0.92;
+  max-width: 16ch;
+}
+.contato-hero h1 em {
+  font-style: italic;
+  color: var(--color-bege);
+  font-weight: var(--fw-extralight);
+}
+.contato-hero p {
+  max-width: 56ch;
+  color: var(--text-secondary);
+  font-size: var(--fs-body-l);
+  line-height: var(--lh-relaxed);
+}
+
+/* ============================================================
+   2. CONTATO — split form / info
+   ============================================================ */
+.contato-main {
+  background: var(--color-black);
+  color: var(--color-cream);
+  padding: clamp(4rem, 10vw, 10rem) var(--container-pad);
+}
+.contato-main__grid {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(3rem, 6vw, 6rem);
+}
+@media (min-width: 980px) {
+  .contato-main__grid { grid-template-columns: 1.4fr 1fr; }
+}
+
+/* ============================================================
+   3. FORM
+   ============================================================ */
+.form {
+  display: grid;
+  gap: var(--space-6);
+}
+.form__head {
+  margin-bottom: var(--space-4);
+}
+.form__head h2 {
+  font-size: var(--fs-display-m);
+  font-weight: var(--fw-extralight);
+  letter-spacing: var(--tracking-tighter);
+  line-height: 1.0;
+}
+.form__head h2 em {
+  font-style: italic; color: var(--color-bege); font-weight: var(--fw-extralight);
+}
+.form__head p {
+  margin-top: var(--space-3);
+  color: var(--text-secondary);
+}
+
+.form__row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+@media (min-width: 600px) {
+  .form__row--2 { grid-template-columns: 1fr 1fr; }
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+  position: relative;
+}
+/* Numeração editorial dos campos (01–05) */
+.field[data-field-num]::before {
+  content: attr(data-field-num);
+  position: absolute;
+  top: 0;
+  right: 0;
+  font-size: 9.5px;
+  letter-spacing: var(--tracking-widest);
+  color: var(--color-bege);
+  opacity: 0.5;
+  font-weight: var(--fw-medium);
+  pointer-events: none;
+}
+.field__label {
+  font-size: var(--fs-overline);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-weight: var(--fw-medium);
+}
+.field__required {
+  color: var(--color-bege);
+}
+.field__hint {
+  font-size: var(--fs-caption);
+  color: var(--text-muted);
+}
+.field__error {
+  font-size: var(--fs-caption);
+  color: #f08a8a;
+  letter-spacing: var(--tracking-wide);
+  min-height: 1.2em;
+}
+.field__error[aria-hidden="true"] { display: none; }
+
+.field__input,
+.field__textarea,
+.field__select {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--border-default);
+  padding: 14px 0;
+  font-size: var(--fs-body);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  letter-spacing: var(--tracking-tight);
+  transition: border-color var(--dur-base) var(--ease-out);
+  border-radius: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  min-height: 48px;
+}
+.field__textarea {
+  resize: vertical;
+  min-height: 140px;
+  padding: 14px 0;
+  line-height: var(--lh-base);
+}
+.field__select {
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--color-bege) 50%),
+    linear-gradient(135deg, var(--color-bege) 50%, transparent 50%);
+  background-position:
+    calc(100% - 14px) 22px,
+    calc(100% - 8px) 22px;
+  background-size: 6px 6px, 6px 6px;
+  background-repeat: no-repeat;
+  padding-right: 32px;
+  cursor: pointer;
+}
+.field__select option {
+  background: var(--color-graphite);
+  color: var(--color-cream);
+}
+.field__input::placeholder,
+.field__textarea::placeholder { color: var(--text-muted); }
+.field__input:focus,
+.field__textarea:focus,
+.field__select:focus {
+  outline: none;
+  border-bottom-color: var(--color-bege);
+}
+.field__input:focus-visible,
+.field__textarea:focus-visible,
+.field__select:focus-visible {
+  outline: none;
+  border-bottom-color: var(--color-cream);
+  box-shadow: 0 1px 0 0 var(--color-cream);
+}
+
+.field.is-invalid .field__input,
+.field.is-invalid .field__textarea,
+.field.is-invalid .field__select {
+  border-bottom-color: #f08a8a;
+}
+
+/* Honeypot */
+.field--honey {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* ============================================================
+   4. CONSENT (privacy)
+   ============================================================ */
+.consent {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 12px;
+  align-items: start;
+  padding-top: var(--space-2);
+}
+.consent input[type="checkbox"] {
+  width: 20px; height: 20px;
+  accent-color: var(--accent);
+  margin-top: 2px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.consent label {
+  font-size: var(--fs-caption);
+  color: var(--text-secondary);
+  line-height: var(--lh-relaxed);
+  cursor: pointer;
+  letter-spacing: var(--tracking-wide);
+}
+.consent a {
+  color: var(--color-bege);
+  border-bottom: 1px solid currentColor;
+}
+
+.form__submit {
+  margin-top: var(--space-6);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--border-subtle);
+  display: grid;
+  gap: var(--space-5);
+  align-items: end;
+}
+@media (min-width: 760px) {
+  .form__submit {
+    grid-template-columns: 1fr auto;
+    gap: var(--space-6);
+  }
+}
+.form__submit-meta {
+  display: grid;
+  gap: 6px;
+}
+.form__note {
+  font-size: var(--fs-caption);
+  color: var(--text-muted);
+  letter-spacing: var(--tracking-wide);
+  line-height: var(--lh-relaxed);
+}
+.form__note strong {
+  color: var(--color-cream);
+  font-weight: var(--fw-medium);
+}
+.form__submit-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-2);
+}
+@media (max-width: 759px) {
+  .form__submit-actions {
+    align-items: stretch;
+  }
+}
+.form__status {
+  font-size: var(--fs-body-s);
+  letter-spacing: var(--tracking-wide);
+  color: var(--text-secondary);
+}
+.form__status.is-success { color: var(--color-bege); }
+.form__status.is-error { color: #f08a8a; }
+
+/* ============================================================
+   5. INFO LATERAL
+   ============================================================ */
+.info {
+  display: grid;
+  gap: var(--space-8);
+  align-content: start;
+}
+.info__head h2 {
+  font-size: var(--fs-display-m);
+  font-weight: var(--fw-extralight);
+  letter-spacing: var(--tracking-tighter);
+  line-height: 1.0;
+}
+.info__head h2 em {
+  font-style: italic; color: var(--color-bege); font-weight: var(--fw-extralight);
+}
+
+.info__list {
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--border-subtle);
+}
+.info__item {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-5) 0;
+  border-bottom: 1px solid var(--border-subtle);
+  transition: padding-left var(--dur-base) var(--ease-out);
+  position: relative;
+}
+.info__item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 0;
+  height: 1px;
+  background: var(--color-bege);
+  transform: translateY(-50%);
+  transition: width var(--dur-base) var(--ease-out);
+}
+.info__item:hover {
+  padding-left: 24px;
+}
+.info__item:hover::before {
+  width: 16px;
+}
+.info__label {
+  font-size: var(--fs-overline);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.info__value {
+  font-size: var(--fs-body-l);
+  font-weight: var(--fw-light);
+  color: var(--color-cream);
+  letter-spacing: var(--tracking-tight);
+}
+.info__value a {
+  color: inherit;
+  border-bottom: 1px solid var(--border-default);
+  transition: border-color var(--dur-base);
+  padding-bottom: 2px;
+}
+.info__value a:hover { border-bottom-color: var(--color-bege); }
+
+.info__hours {
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--border-subtle);
+  margin-top: var(--space-3);
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--fs-caption);
+  color: var(--text-muted);
+  letter-spacing: var(--tracking-wide);
+}
+
+/* ============================================================
+   6. ENDEREÇO BLOCK (final)
+   ============================================================ */
+.endereco {
+  background: var(--color-graphite);
+  padding: clamp(4rem, 10vw, 10rem) var(--container-pad);
+  color: var(--color-cream);
+}
+.endereco__inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  display: grid;
+  gap: var(--space-8);
+}
+@media (min-width: 760px) {
+  .endereco__inner {
+    grid-template-columns: 1fr 1.4fr;
+    align-items: center;
+    gap: clamp(3rem, 6vw, 6rem);
+  }
+}
+.endereco__text h2 {
+  font-size: var(--fs-display-m);
+  font-weight: var(--fw-extralight);
+  letter-spacing: var(--tracking-tighter);
+  line-height: 1.0;
+}
+.endereco__text h2 em {
+  font-style: italic; color: var(--color-bege); font-weight: var(--fw-extralight);
+}
+.endereco__text p {
+  margin-top: var(--space-4);
+  color: var(--text-secondary);
+  max-width: 50ch;
+  line-height: var(--lh-relaxed);
+}
+.endereco__stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--border-subtle);
+}
+.endereco__stats dt {
+  font-size: var(--fs-overline);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+.endereco__stats dd {
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-extralight);
+  margin: 0;
+  color: var(--color-cream);
+}
+.endereco__cta-line {
+  margin-top: var(--space-6);
+}
+.endereco__media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+.endereco__media img {
+  width: 100%; height: 100%; object-fit: cover;
+}
+.endereco__caption {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  font-size: var(--fs-caption);
+  letter-spacing: var(--tracking-wide);
+  color: var(--color-cream);
+  background: rgba(10,10,10,0.5);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+}
+
+/* ============================================================
+   7. CONTATO STACK — 2 chapters (Canais + Stand) com sticky stack
+   Mesmo padrão do manifesto/biofilia/geografia.
+   ============================================================ */
+.contato-stack {
+  background: var(--color-black);
+  color: var(--color-cream);
+  padding: 0;
+  position: relative;
+}
+.contato-stack__inner {
+  position: relative;
+}
+.contato-chapter {
+  position: sticky;
+  top: 0;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: stretch;
+  background: var(--color-graphite);
+  overflow: hidden;
+}
+.contato-chapter:nth-child(1) { background: var(--color-graphite); }
+.contato-chapter:nth-child(2) { background: #141414; }
+
+/* Alterna lados: 2º chapter foto à esquerda */
+.contato-chapter:nth-child(even) .contato-chapter__text {
+  order: 2;
+  justify-self: start;
+}
+.contato-chapter:nth-child(even) .contato-chapter__media {
+  order: 1;
+}
+
+.contato-chapter__text {
+  display: grid;
+  align-content: center;
+  gap: var(--space-5);
+  padding: clamp(4rem, 8vw, 8rem) clamp(2rem, 6vw, 6rem);
+  max-width: 56ch;
+  justify-self: end;
+  align-self: center;
+}
+
+.contato-chapter__text h2 {
+  font-size: var(--fs-display-l);
+  font-weight: var(--fw-extralight);
+  letter-spacing: var(--tracking-tighter);
+  line-height: 1.0;
+  margin: 0;
+}
+.contato-chapter__text h2 em {
+  font-style: italic;
+  color: var(--color-bege);
+  font-weight: var(--fw-extralight);
+}
+.contato-chapter__text .lede,
+.contato-chapter__text > p {
+  font-size: var(--fs-body-l);
+  line-height: var(--lh-relaxed);
+  color: var(--text-secondary);
+  max-width: 48ch;
+  margin: 0;
+}
+
+.contato-chapter__media {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  min-height: 100vh;
+}
+.contato-chapter__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.04);
+}
+
+/* CTA principal (Abrir WhatsApp) */
+.contato-chapter__cta {
+  margin-top: var(--space-3);
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+/* Lista secundária (E-mail · Telefone · Atendimento) */
+.contato-chapter__list {
+  list-style: none;
+  margin: var(--space-4) 0 0;
+  padding: var(--space-5) 0 0;
+  border-top: 1px solid var(--border-subtle);
+  display: grid;
+  gap: var(--space-3);
+}
+.contato-chapter__list li {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  align-items: baseline;
+  gap: var(--space-4);
+  font-size: var(--fs-body);
+}
+.contato-chapter__label {
+  font-size: var(--fs-overline);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.contato-chapter__list a {
+  color: var(--color-cream);
+  border-bottom: 1px solid var(--border-default);
+  padding-bottom: 2px;
+  transition: border-color var(--dur-base) var(--ease-out);
+}
+.contato-chapter__list a:hover {
+  border-bottom-color: var(--color-bege);
+}
+
+/* Stats do stand */
+.contato-chapter__stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+  margin: var(--space-3) 0 0;
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--border-subtle);
+}
+.contato-chapter__stats dt {
+  font-size: var(--fs-overline);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+.contato-chapter__stats dd {
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-extralight);
+  margin: 0;
+  color: var(--color-cream);
+}
+
+.contato-chapter__cta-line {
+  margin-top: var(--space-3);
+}
+
+/* Mobile: empilha em 1 coluna, desliga sticky */
+@media (max-width: 759px) {
+  .contato-chapter {
+    position: relative;
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+  .contato-chapter:nth-child(even) .contato-chapter__text { order: initial; justify-self: stretch; }
+  .contato-chapter:nth-child(even) .contato-chapter__media { order: initial; }
+  .contato-chapter__text {
+    padding: clamp(3rem, 8vw, 5rem) var(--container-pad);
+    justify-self: stretch;
+    max-width: none;
+  }
+  .contato-chapter__media {
+    aspect-ratio: 4/5;
+    min-height: auto;
+  }
+  .contato-chapter__list li {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}
+
+/* Reduced motion: desliga sticky */
+@media (prefers-reduced-motion: reduce) {
+  .contato-chapter { position: relative; min-height: auto; }
+  .contato-chapter__media img { transform: none; }
+}
+
+/* Stand: zoom na esquerda da imagem (onde fica o prédio).
+   Workaround temporário até o cliente enviar uma foto mais adequada. */
+.contato-chapter--stand .contato-chapter__media img {
+  object-position: 18% center;
+  transform: scale(1.6);
+  transform-origin: 18% center;
+}
+@media (prefers-reduced-motion: reduce) {
+  .contato-chapter--stand .contato-chapter__media img {
+    transform: scale(1.6);
+  }
+}

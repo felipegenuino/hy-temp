@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#191919">
+
+  <title>Contato — HY Empreendimentos</title>
+  <meta name="description" content="Fale com a HY Empreendimentos. Visitas guiadas, book digital, atendimento personalizado para Arbor, Piemonte, Serenitá e Tramonto del Mare.">
+
+  <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="preconnect" href="https://unpkg.com">
+
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/app.css">
+  <link rel="stylesheet" href="assets/css/contato.css">
+</head>
+<body>
+
+  <a href="#main" class="skip-link">Pular para o conteúdo</a>
+
+  <header class="header" data-header role="banner">
+    <a href="index.html" class="header__brand no-outline" aria-label="HY Empreendimentos — voltar para o início">
+      <span data-brand-symbol aria-hidden="true"></span>
+      <span class="sr-only">HY Empreendimentos</span>
+    </a>
+
+    <nav class="header__nav" aria-label="Navegação principal">
+      <a href="index.html">Início</a>
+      <a href="index.html#empreendimentos" class="header__nav-trigger" data-emp-modal-trigger>Empreendimentos</a>
+      <a href="contato.html" aria-current="page">Contato</a>
+    </nav>
+
+    <div class="header__cta">
+      <a href="https://wa.me/5547999999999" target="_blank" rel="noopener" class="btn btn--ghost btn--icon-arrow">WhatsApp</a>
+      <button class="menu-toggle" type="button" data-menu-toggle aria-controls="menuOverlay" aria-expanded="false" aria-label="Abrir menu">
+        <span class="menu-toggle__icon" aria-hidden="true"></span>
+        <span>Menu</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="menu-overlay" id="menuOverlay" data-menu-overlay role="dialog" aria-label="Menu" aria-modal="true">
+    <div></div>
+    <nav class="menu-overlay__nav" aria-label="Menu principal">
+      <a href="index.html">Início.</a>
+      <div class="menu-overlay__group">
+        <span class="menu-overlay__group-label">Empreendimentos.</span>
+        <div class="menu-overlay__sublist">
+          <a href="empreendimento.html" data-num="01">Arbor Residence<small>Mariscal · Bombinhas</small></a>
+          <a href="index.html#emp-piemonte" data-num="02">Piemonte Residence<small>Mariscal · Bombinhas</small></a>
+          <a href="index.html#emp-serenita" data-num="03">Serenitá<small>Quatro Ilhas · Bombinhas</small></a>
+          <a href="index.html#emp-tramonto" data-num="04">Tramonto del Mare<small>Meia Praia · Itapema</small></a>
+        </div>
+      </div>
+      <a href="contato.html" aria-current="page">Contato.</a>
+    </nav>
+    <div class="menu-overlay__foot">
+      <span class="caption">HY · Empreendimentos</span>
+      <a href="mailto:contato@hyempreendimentos.com.br">contato@hyempreendimentos.com.br</a>
+    </div>
+  </div>
+
+  <div class="scroll-progress" aria-hidden="true">
+    <span class="scroll-progress__bar" data-scroll-bar></span>
+  </div>
+
+  <main id="main" data-barba="container" data-barba-namespace="contato">
+
+    <!-- HERO -->
+    <section class="contato-hero" aria-labelledby="contato-title">
+      <div class="contato-hero__inner">
+        <p class="eyebrow">Contato</p>
+        <h1 id="contato-title">
+          Vamos <em class="italic-accent">conversar.</em>
+        </h1>
+        <p>Conte o que importa pra você — vista, metragem, prazo, ou só uma ideia ainda meio crua. A gente responde com o que faz sentido.</p>
+      </div>
+    </section>
+
+    <!-- ========== CANAIS + STAND — Sticky Stack ========== -->
+    <section class="contato-stack" id="canais" aria-label="Canais de contato e stand de vendas">
+      <div class="contato-stack__inner" data-contato-stack>
+
+        <!-- Capítulo 1 — Canais (WhatsApp + e-mail + telefone) -->
+        <article class="contato-chapter contato-chapter--canais" aria-labelledby="ch-canais-title">
+          <div class="contato-chapter__text">
+            <p class="eyebrow">Canais</p>
+            <h2 id="ch-canais-title">Conversa <em class="italic-accent">é direto.</em></h2>
+            <p class="lede">Sem formulário. Mande mensagem por WhatsApp, e-mail ou telefone — a gente responde do outro lado, em pouco tempo.</p>
+
+            <div class="contato-chapter__cta">
+              <a href="https://wa.me/5547999999999" target="_blank" rel="noopener" class="btn btn--primary btn--icon-arrow">Abrir WhatsApp</a>
+            </div>
+
+            <ul class="contato-chapter__list">
+              <li>
+                <span class="contato-chapter__label">E-mail</span>
+                <a href="mailto:contato@hyempreendimentos.com.br">contato@hyempreendimentos.com.br</a>
+              </li>
+              <li>
+                <span class="contato-chapter__label">Telefone</span>
+                <a href="tel:+5547999999999">+55 (47) 9 9999-9999</a>
+              </li>
+              <li>
+                <span class="contato-chapter__label">Atendimento</span>
+                <span>Segunda a sábado · 9h – 19h</span>
+              </li>
+            </ul>
+          </div>
+
+          <figure class="contato-chapter__media" aria-hidden="true">
+            <img src="assets/images/contato/canais.webp"
+                 alt="" loading="lazy" decoding="async">
+          </figure>
+        </article>
+
+        <!-- Capítulo 2 — Stand de vendas -->
+        <article class="contato-chapter contato-chapter--stand" aria-labelledby="ch-stand-title">
+          <div class="contato-chapter__text">
+            <p class="eyebrow">Stand de vendas</p>
+            <h2 id="ch-stand-title">Praia do Mariscal, <em class="italic-accent">Bombinhas.</em></h2>
+            <p>O stand do Arbor recebe visitas de quarta a domingo, com agendamento. Para os demais empreendimentos, atendemos pelo escritório central — fale com a gente pra combinar o melhor formato.</p>
+
+            <dl class="contato-chapter__stats">
+              <div><dt>Visitas</dt><dd>Qua – Dom</dd></div>
+              <div><dt>Formato</dt><dd>Por agendamento</dd></div>
+            </dl>
+
+            <p class="contato-chapter__cta-line">
+              <a href="https://maps.google.com/?q=Praia+do+Mariscal+Bombinhas" target="_blank" rel="noopener" class="btn-link">Abrir no Google Maps <span class="btn-link__arrow" aria-hidden="true"></span></a>
+            </p>
+          </div>
+
+          <figure class="contato-chapter__media" aria-hidden="true">
+            <img src="assets/sources/arbor-residence/imagens-renderizadas/arbor-residence-insercao-01.webp"
+                 alt="" loading="lazy" decoding="async">
+          </figure>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <span data-brand-signature aria-hidden="true"></span>
+          <p>Construímos endereços para o tempo de quem desacelera. Litoral catarinense, desde sempre.</p>
+        </div>
+        <div class="footer__col">
+          <h4>Empreendimentos</h4>
+          <ul>
+            <li><a href="empreendimento.html">Arbor Residence</a></li>
+            <li><a href="index.html#emp-piemonte">Piemonte Residence</a></li>
+            <li><a href="index.html#emp-serenita">Serenitá</a></li>
+            <li><a href="index.html#emp-tramonto">Tramonto del Mare</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Navegação</h4>
+          <ul>
+            <li><a href="index.html">Início</a></li>
+            <li><a href="empreendimento.html">Arbor</a></li>
+            <li><a href="contato.html" aria-current="page">Contato</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Contato</h4>
+          <ul>
+            <li><a href="mailto:contato@hyempreendimentos.com.br">contato@hyempreendimentos.com.br</a></li>
+            <li><a href="tel:+5547999999999">+55 (47) 9 9999-9999</a></li>
+            <li><a href="https://wa.me/5547999999999" target="_blank" rel="noopener">WhatsApp</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© <span id="year">2026</span> HY Empreendimentos · CNPJ XX.XXX.XXX/0001-XX</span>
+        <span>Litoral · Santa Catarina · Brasil</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+  <script src="assets/js/contato.js" defer></script>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
