@@ -424,14 +424,15 @@ body.emp-modal-open {
 .menu-overlay__nav {
   display: flex;
   flex-direction: column;
-  gap: var(--space-6);
+  gap: var(--space-5);
   align-items: flex-start;
   justify-content: center;
+  padding: var(--space-4) 0;
 }
 .menu-overlay__nav a {
-  font-size: clamp(2.5rem, 9vw, 4.5rem);
+  font-size: clamp(2rem, 7vw, 3.5rem);
   font-weight: var(--fw-extralight);
-  line-height: 1;
+  line-height: 1.05;
   letter-spacing: var(--tracking-tighter);
   color: var(--text-primary);
   transition: color var(--dur-base) var(--ease-out);
@@ -443,37 +444,51 @@ body.emp-modal-open {
   font-style: italic;
 }
 
-/* Sub-grupo Empreendimentos no menu fullscreen */
+/* Sub-grupo Empreendimentos no menu fullscreen — eyebrow + lista compacta */
 .menu-overlay__group {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
-  margin: var(--space-2) 0;
+  gap: var(--space-4);
+  margin: var(--space-3) 0;
+  width: 100%;
 }
 .menu-overlay__group-label {
-  font-size: clamp(2.5rem, 9vw, 4.5rem);
-  font-weight: var(--fw-extralight);
+  font-size: var(--fs-overline);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  font-weight: var(--fw-medium);
+  color: var(--color-bege);
   line-height: 1;
-  letter-spacing: var(--tracking-tighter);
-  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.menu-overlay__group-label::before {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.6;
 }
 .menu-overlay__sublist {
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
-  padding-left: clamp(1rem, 3vw, 2rem);
-  border-left: 1px solid var(--border-subtle);
-  margin-top: var(--space-3);
+  padding-left: 0;
+  border-left: 0;
+  margin: 0;
 }
 .menu-overlay__sublist a {
-  font-size: clamp(1rem, 1.6vw, 1.25rem) !important;
+  font-size: clamp(1.4rem, 5vw, 2rem) !important;
   font-weight: var(--fw-light) !important;
-  letter-spacing: var(--tracking-wide);
-  color: var(--text-secondary);
-  display: flex;
+  letter-spacing: var(--tracking-tight);
+  color: var(--text-primary);
+  display: grid;
+  grid-template-columns: auto 1fr;
   align-items: baseline;
   gap: 14px;
-  min-height: 32px !important;
+  min-height: 44px !important;
+  line-height: 1.1;
 }
 .menu-overlay__sublist a::before {
   content: attr(data-num);
@@ -484,12 +499,16 @@ body.emp-modal-open {
   flex-shrink: 0;
 }
 .menu-overlay__sublist a small {
-  font-size: 11px;
-  letter-spacing: var(--tracking-wider);
+  display: block;
+  font-size: 10px;
+  letter-spacing: var(--tracking-widest);
   color: var(--text-muted);
   text-transform: uppercase;
-  margin-left: 10px;
+  margin-left: 0;
+  margin-top: 4px;
   font-style: normal !important;
+  font-weight: var(--fw-regular);
+  grid-column: 2;
 }
 .menu-overlay__foot {
   padding: var(--space-8) 0;
