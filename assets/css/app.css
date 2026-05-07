@@ -286,10 +286,10 @@
   inset: 0;
   z-index: 1;
   background: linear-gradient(180deg,
-    rgba(10,10,10,0.10) 0%,
-    rgba(10,10,10,0.20) 40%,
-    rgba(10,10,10,0.75) 80%,
-    rgba(10,10,10,0.92) 100%);
+    rgba(10,10,10,0.30) 0%,
+    rgba(10,10,10,0.50) 35%,
+    rgba(10,10,10,0.88) 70%,
+    rgba(10,10,10,0.97) 100%);
 }
 
 .emp-card__info {
@@ -347,6 +347,10 @@ body.emp-modal-open {
   gap: 12px;
   grid-column: 3;
   grid-row: 1;
+}
+/* Mobile: esconde o CTA do header (Conversar/WhatsApp) — fica só o Menu */
+@media (max-width: 979px) {
+  .header__cta > a.btn { display: none; }
 }
 
 /* ============================================================
@@ -1054,6 +1058,17 @@ body.emp-modal-open {
   .emp-toc__dot {
     width: 5px;
     height: 5px;
+  }
+  /* Mobile: TOC SEMPRE expandido — não importa hover/focus/intro */
+  .emp-toc .emp-toc__label {
+    max-width: 200px !important;
+    opacity: 1 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+  .emp-toc .emp-toc__item {
+    padding: 8px 14px !important;
+    gap: 10px !important;
   }
 }
 

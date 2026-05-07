@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#191919">
+
+  <title>Diário — HY Empreendimentos · Notas do litoral catarinense</title>
+  <meta name="description" content="Registros sobre arquitetura, paisagem e o tempo lento das praias catarinenses — pelo time da HY Empreendimentos.">
+
+  <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="preconnect" href="https://unpkg.com">
+
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/app.css">
+  <link rel="stylesheet" href="assets/css/blog.css">
+
+  <meta property="og:title" content="Diário — HY Empreendimentos">
+  <meta property="og:description" content="Registros sobre arquitetura e paisagem do litoral catarinense.">
+  <meta property="og:type" content="website">
+</head>
+<body>
+
+  <a href="#main" class="skip-link">Pular para o conteúdo</a>
+
+  <header class="header" data-header role="banner">
+    <a href="index.html" class="header__brand no-outline" aria-label="HY Empreendimentos — voltar para o início">
+      <span data-brand-symbol aria-hidden="true"></span>
+      <span class="sr-only">HY Empreendimentos</span>
+    </a>
+
+    <nav class="header__nav" aria-label="Navegação principal">
+      <a href="index.html">Início</a>
+      <a href="index.html#empreendimentos" class="header__nav-trigger" data-emp-modal-trigger>Empreendimentos</a>
+      <a href="diario.html" aria-current="page">Diário</a>
+      <a href="contato.html">Contato</a>
+    </nav>
+
+    <div class="header__cta">
+      <a href="contato.html" class="btn btn--ghost btn--icon-arrow">Conversar</a>
+      <button class="menu-toggle" type="button" data-menu-toggle aria-controls="menuOverlay" aria-expanded="false" aria-label="Abrir menu">
+        <span class="menu-toggle__icon" aria-hidden="true"></span>
+        <span>Menu</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="menu-overlay" id="menuOverlay" data-menu-overlay role="dialog" aria-label="Menu" aria-modal="true">
+    <div></div>
+    <nav class="menu-overlay__nav" aria-label="Menu principal">
+      <a href="index.html">Início.</a>
+      <div class="menu-overlay__group">
+        <span class="menu-overlay__group-label">Empreendimentos.</span>
+        <div class="menu-overlay__sublist">
+          <a href="empreendimento.html" data-num="01">Arbor Residence<small>Mariscal · Bombinhas</small></a>
+          <a href="index.html#emp-piemonte" data-num="02">Piemonte Residence<small>Mariscal · Bombinhas</small></a>
+          <a href="index.html#emp-serenita" data-num="03">Serenitá<small>Quatro Ilhas · Bombinhas</small></a>
+          <a href="index.html#emp-tramonto" data-num="04">Tramonto del Mare<small>Meia Praia · Itapema</small></a>
+        </div>
+      </div>
+      <a href="diario.html" aria-current="page">Diário.</a>
+      <a href="contato.html">Contato.</a>
+    </nav>
+    <div class="menu-overlay__foot">
+      <span class="caption">HY · Empreendimentos</span>
+      <a href="mailto:contato@hyempreendimentos.com.br">contato@hyempreendimentos.com.br</a>
+    </div>
+  </div>
+
+  <div class="scroll-progress" aria-hidden="true">
+    <span class="scroll-progress__bar" data-scroll-bar></span>
+  </div>
+
+  <main id="main" data-barba="container" data-barba-namespace="blog">
+
+    <!-- HERO -->
+    <section class="blog-hero" aria-labelledby="blog-title">
+      <div class="blog-hero__inner">
+        <p class="eyebrow">Diário</p>
+        <h1 id="blog-title">
+          Notas do <em class="italic-accent">litoral.</em>
+        </h1>
+        <p>Registros sobre arquitetura, paisagem e o tempo lento das praias catarinenses.</p>
+      </div>
+    </section>
+
+    <!-- LISTA -->
+    <section class="blog-list" aria-label="Lista de posts">
+      <div class="blog-list__inner">
+
+        <!-- Featured (post mais recente) -->
+        <a href="post.html" class="blog-card blog-card--featured">
+          <figure class="blog-card__media">
+            <img src="assets/sources/arbor-residence/imagens-renderizadas/arbor-residence-fachada-detalhe.webp"
+                 alt="Detalhe da fachada do Arbor com madeira e pedra natural." loading="lazy" decoding="async">
+          </figure>
+          <div class="blog-card__content">
+            <p class="blog-card__meta">Arquitetura · 8 min</p>
+            <h2 class="blog-card__title">Materiais que envelhecem <em>bem ao sal.</em></h2>
+            <p class="blog-card__lede">Por que escolhemos madeira tratada, pedra natural e concreto aparente — e como esses materiais ganham caráter com o tempo no litoral.</p>
+            <p class="blog-card__date">15 de abril, 2025</p>
+          </div>
+        </a>
+
+        <!-- Grid 3 colunas -->
+        <div class="blog-grid">
+
+          <a href="#" class="blog-card">
+            <figure class="blog-card__media">
+              <img src="assets/images/bairros/bombinhas-quatro-ilhas.webp"
+                   alt="Praia de Quatro Ilhas em Bombinhas." loading="lazy" decoding="async">
+            </figure>
+            <div class="blog-card__content">
+              <p class="blog-card__meta">Guia · 6 min</p>
+              <h2 class="blog-card__title">10 coisas pra fazer em <em>Bombinhas</em> sem repetir o roteiro turístico.</h2>
+              <p class="blog-card__lede">Trilhas pouco conhecidas, restaurantes que não estão no Google Maps, mirantes que cabem três pessoas. Um roteiro pra quem prefere viver a península em vez de só visitar.</p>
+              <p class="blog-card__date">28 de abril, 2026</p>
+            </div>
+          </a>
+
+          <a href="#" class="blog-card">
+            <figure class="blog-card__media">
+              <img src="assets/sources/arbor-residence/imagens-renderizadas/arbor-residence-fachada-noturna-1.webp"
+                   alt="Hora dourada na Praia do Mariscal." loading="lazy" decoding="async">
+            </figure>
+            <div class="blog-card__content">
+              <p class="blog-card__meta">Ritual · 4 min</p>
+              <h2 class="blog-card__title">A hora dourada de <em>Mariscal.</em></h2>
+              <p class="blog-card__lede">Entre 17h45 e 18h30, o costão muda de cor cinco vezes. Quem mora aqui adquire uma rotina nova — parar tudo e olhar pra fora.</p>
+              <p class="blog-card__date">14 de abril, 2026</p>
+            </div>
+          </a>
+
+          <a href="#" class="blog-card">
+            <figure class="blog-card__media">
+              <img src="assets/images/biofilia/02-biologia.webp"
+                   alt="Cena da natureza próxima ao mar." loading="lazy" decoding="async">
+            </figure>
+            <div class="blog-card__content">
+              <p class="blog-card__meta">Bem-estar · 7 min</p>
+              <h2 class="blog-card__title">Por que viver perto do mar <em>muda o seu cérebro.</em></h2>
+              <p class="blog-card__lede">Cortisol mais baixo, melatonina sincronizada, vitamina D no nível certo. O que a neurociência descobriu sobre proximidade da costa — e por que não é frescura.</p>
+              <p class="blog-card__date">04 de abril, 2026</p>
+            </div>
+          </a>
+
+          <a href="#" class="blog-card">
+            <figure class="blog-card__media">
+              <img src="assets/images/biofilia/03-endereco.webp"
+                   alt="Vista panorâmica de Canto Grande em Bombinhas." loading="lazy" decoding="async">
+            </figure>
+            <div class="blog-card__content">
+              <p class="blog-card__meta">Lugar · 6 min</p>
+              <h2 class="blog-card__title">O ritmo lento de <em>Bombinhas.</em></h2>
+              <p class="blog-card__lede">Como uma península de 36 km² guarda 39 praias — e por que o silêncio é a moeda mais valiosa daqui.</p>
+              <p class="blog-card__date">02 de abril, 2026</p>
+            </div>
+          </a>
+
+          <a href="#" class="blog-card">
+            <figure class="blog-card__media">
+              <img src="assets/images/arbor/cobertura-living.webp"
+                   alt="Living de cobertura aberto pro mar." loading="lazy" decoding="async">
+            </figure>
+            <div class="blog-card__content">
+              <p class="blog-card__meta">Migração · 9 min</p>
+              <h2 class="blog-card__title">De segunda casa pra <em>residência principal.</em></h2>
+              <p class="blog-card__lede">Eles vinham só nos feriados. Hoje moram aqui o ano inteiro. Três famílias que migraram pro litoral catarinense contam o que pesou na decisão — e o que mudou.</p>
+              <p class="blog-card__date">25 de março, 2026</p>
+            </div>
+          </a>
+
+          <a href="#" class="blog-card">
+            <figure class="blog-card__media">
+              <img src="assets/images/biofilia/01-conceito.webp"
+                   alt="Detalhe de natureza — folhagem orgânica." loading="lazy" decoding="async">
+            </figure>
+            <div class="blog-card__content">
+              <p class="blog-card__meta">Natureza · 5 min</p>
+              <h2 class="blog-card__title">Biofilia: por que precisamos do <em>mar.</em></h2>
+              <p class="blog-card__lede">Não é gosto, é biologia. Uma nota sobre o que a ciência diz sobre o nosso corpo e a paisagem natural.</p>
+              <p class="blog-card__date">21 de março, 2026</p>
+            </div>
+          </a>
+
+          <a href="#" class="blog-card">
+            <figure class="blog-card__media">
+              <img src="assets/sources/arbor-residence/imagens-renderizadas/arbor-residence-patio-externo.webp"
+                   alt="Pátio externo aberto pra natureza." loading="lazy" decoding="async">
+            </figure>
+            <div class="blog-card__content">
+              <p class="blog-card__meta">Sensorial · 3 min</p>
+              <h2 class="blog-card__title">Por que abrir a janela <em>aqui</em> é diferente.</h2>
+              <p class="blog-card__lede">Cheiro de salsugem, temperatura mais estável, luz indireta o dia inteiro. Uma micro-nota sobre o gesto mais simples — e mais subestimado — de morar perto do mar.</p>
+              <p class="blog-card__date">15 de março, 2026</p>
+            </div>
+          </a>
+
+          <a href="#" class="blog-card">
+            <figure class="blog-card__media">
+              <img src="assets/sources/arbor-residence/imagens-renderizadas/arbor-residence-piscina.webp"
+                   alt="Piscina do Arbor Residence." loading="lazy" decoding="async">
+            </figure>
+            <div class="blog-card__content">
+              <p class="blog-card__meta">Projeto · 7 min</p>
+              <h2 class="blog-card__title">Áreas comuns como <em>continuação</em> do terreno.</h2>
+              <p class="blog-card__lede">Piscina que ouve o costão, hall que conversa com a praia. Notas sobre projetar áreas comuns sem competir com a paisagem.</p>
+              <p class="blog-card__date">08 de março, 2026</p>
+            </div>
+          </a>
+
+          <a href="#" class="blog-card">
+            <figure class="blog-card__media">
+              <img src="assets/images/bairros/itapema-meia-praia.webp"
+                   alt="Vista de Meia Praia, Itapema." loading="lazy" decoding="async">
+            </figure>
+            <div class="blog-card__content">
+              <p class="blog-card__meta">Lugar · 4 min</p>
+              <h2 class="blog-card__title">A faixa onde o sol <em>se demora.</em></h2>
+              <p class="blog-card__lede">Meia Praia é orientada para oeste. O que isso significa pra quem vive — e pra quem projeta — na hora dourada.</p>
+              <p class="blog-card__date">22 de fevereiro, 2026</p>
+            </div>
+          </a>
+
+          <a href="#" class="blog-card">
+            <figure class="blog-card__media">
+              <img src="assets/sources/arbor-residence/imagens-renderizadas/arbor-residence-hall-de-entrada.webp"
+                   alt="Hall de entrada do Arbor Residence." loading="lazy" decoding="async">
+            </figure>
+            <div class="blog-card__content">
+              <p class="blog-card__meta">Mercado · 8 min</p>
+              <h2 class="blog-card__title">A economia silenciosa do <em>litoral catarinense.</em></h2>
+              <p class="blog-card__lede">Sem alarde de Balneário, sem turismo massivo de Floripa: por que Bombinhas e Itapema atraem capital de quem prefere valorização lenta — e mais consistente.</p>
+              <p class="blog-card__date">10 de fevereiro, 2026</p>
+            </div>
+          </a>
+
+          <a href="#" class="blog-card">
+            <figure class="blog-card__media">
+              <img src="assets/images/obra/obra-03.webp"
+                   alt="Estrutura em fase de fundação do Arbor." loading="lazy" decoding="async">
+            </figure>
+            <div class="blog-card__content">
+              <p class="blog-card__meta">Obra · 9 min</p>
+              <h2 class="blog-card__title">Compasso da maré: como <em>medimos o tempo</em> de um canteiro.</h2>
+              <p class="blog-card__lede">No litoral, a obra responde a salinidade, ventos e marés. Um diário de campo dos primeiros meses do Arbor.</p>
+              <p class="blog-card__date">05 de fevereiro, 2026</p>
+            </div>
+          </a>
+
+          <a href="#" class="blog-card">
+            <figure class="blog-card__media">
+              <img src="assets/images/biofilia/00-bombinhas.webp"
+                   alt="Vista aérea de Bombinhas durante temporada calma." loading="lazy" decoding="async">
+            </figure>
+            <div class="blog-card__content">
+              <p class="blog-card__meta">Sazonalidade · 5 min</p>
+              <h2 class="blog-card__title">Abril, maio, junho — os <em>melhores meses</em> que ninguém conta.</h2>
+              <p class="blog-card__lede">Temperatura entre 22 e 26°C, mar limpo, praias vazias e aluguel pela metade. Um manual pra descobrir Bombinhas no momento em que ela é mais ela mesma.</p>
+              <p class="blog-card__date">28 de janeiro, 2026</p>
+            </div>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <span data-brand-signature aria-hidden="true"></span>
+          <p>Construímos endereços para o tempo de quem desacelera. Litoral catarinense, desde sempre.</p>
+        </div>
+        <div class="footer__col">
+          <h4>Empreendimentos</h4>
+          <ul>
+            <li><a href="empreendimento.html">Arbor Residence</a></li>
+            <li><a href="index.html#emp-piemonte">Piemonte Residence</a></li>
+            <li><a href="index.html#emp-serenita">Serenitá</a></li>
+            <li><a href="index.html#emp-tramonto">Tramonto del Mare</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Navegação</h4>
+          <ul>
+            <li><a href="index.html">Início</a></li>
+            <li><a href="diario.html" aria-current="page">Diário</a></li>
+            <li><a href="contato.html">Contato</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Contato</h4>
+          <ul>
+            <li><a href="mailto:contato@hyempreendimentos.com.br">contato@hyempreendimentos.com.br</a></li>
+            <li><a href="tel:+5547999999999">+55 (47) 9 9999-9999</a></li>
+            <li><a href="https://wa.me/5547999999999" target="_blank" rel="noopener">WhatsApp</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© <span id="year">2026</span> HY Empreendimentos · CNPJ XX.XXX.XXX/0001-XX</span>
+        <span>Litoral · Santa Catarina · Brasil</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

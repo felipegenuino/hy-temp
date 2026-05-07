@@ -170,14 +170,11 @@
   }
 
   // ============================================================
-  // 5. TOC FLUTUANTE — scroll spy + click smooth
-  // (com tratamento especial para a galeria horizontal pinned)
+  // 5. TOC — usa o componente HY.toc + registra galeria pinned
   // ============================================================
   function initEmpToc() {
-    const toc = document.querySelector('[data-emp-toc]');
-    if (!toc) return;
-    const items = Array.from(toc.querySelectorAll('[data-toc-target]'));
-    if (!items.length) return;
+    const tocEl = document.querySelector('[data-toc]');
+    if (!tocEl || !window.HY || !window.HY.toc) return;
 
     const galeriaViewport = document.querySelector('[data-galeria-viewport]');
     const galeriaTrack = document.querySelector('[data-galeria-track]');
@@ -189,213 +186,120 @@
       return galeriaTrack.scrollWidth - window.innerWidth + padLeft + padRight;
     }
 
-    // Top absoluto do viewport no documento. Estratégia em 3 camadas:
-    // 1. ScrollTrigger.start — confiável durante e fora do pin
-    // 2. offsetTop recursivo — quando ST ainda não inicializou
-    // 3. getBoundingClientRect + scrollY — último fallback
     function viewportTopAbs() {
       if (!galeriaViewport) return 0;
       const st = window.HY && window.HY.galleriaST;
       if (st && typeof st.start === 'number') return st.start;
       let top = 0;
       let el = galeriaViewport;
-      while (el) {
-        top += el.offsetTop || 0;
-        el = el.offsetParent;
-      }
+      while (el) { top += el.offsetTop || 0; el = el.offsetParent; }
       if (top > 0) return top;
       return galeriaViewport.getBoundingClientRect().top + window.scrollY;
     }
 
-    // scrollY equivalente pra alinhar elemento à esquerda do viewport horizontal
-    function verticalForPinned(elInsideTrack, alignment) {
-      if (!galeriaViewport || !galeriaTrack || !elInsideTrack) return null;
-      const distance = getGalleryDistance();
-      const top = viewportTopAbs();
-      if (distance <= 0) return top;
-      const padLeft = parseFloat(getComputedStyle(galeriaTrack).paddingLeft) || 0;
-      let desiredX;
-      if (alignment === 'center') {
-        const center = elInsideTrack.offsetLeft + elInsideTrack.offsetWidth / 2;
-        desiredX = center - window.innerWidth / 2;
-      } else {
-        // left-align: separator entra na borda esquerda, com pequeno respiro
-        desiredX = elInsideTrack.offsetLeft - padLeft - 32;
-      }
-      desiredX = Math.max(0, Math.min(distance, desiredX));
-      return top + desiredX;
-    }
-
-    // Calcula targets dentro do track e seus ratios horizontais (left-aligned)
-    function getInTrackTargets() {
-      const distance = getGalleryDistance();
-      if (distance <= 0) return [];
-      const padLeft = parseFloat(getComputedStyle(galeriaTrack).paddingLeft) || 0;
-      return items
-        .map((it) => {
-          const sel = it.dataset.tocTarget;
-          const t = document.querySelector(sel);
-          if (!t || !t.closest('[data-galeria-track]')) return null;
-          // Mesmo alinhamento usado no scroll: left + 32px de respiro
-          const ratio = Math.max(0, Math.min(1, (t.offsetLeft - padLeft - 32) / distance));
-          return { sel, ratio };
-        })
-        .filter(Boolean)
-        .sort((a, b) => a.ratio - b.ratio);
-    }
-
-    function update() {
-      // TOC sempre visível — apenas determina qual item está ativo
-      const offset = window.innerHeight * 0.35;
-      const y = window.scrollY + offset;
-
-      // Default: items que NÃO estão dentro do track pinned
-      // Inicia como '__top' — fica ativo enquanto nenhuma section foi cruzada (= hero visível)
-      let activeTarget = '__top';
-      items.forEach((it) => {
-        const sel = it.dataset.tocTarget;
-        if (sel === '__top') return; // Topo não tem section associada
-        const s = document.querySelector(sel);
-        if (!s) return;
-        if (s.closest('[data-galeria-track]')) return;
-        if (s.offsetTop <= y) activeTarget = sel;
+    // Targets dentro do track (sub-itens do TOC ligados a #capa, #pav-*, #cronograma, #andamento)
+    const tocLinks = Array.from(tocEl.querySelectorAll('[data-toc-target]'));
+    const inTrackTargets = tocLinks
+      .map(l => l.dataset.tocTarget)
+      .filter(sel => {
+        const t = document.querySelector(sel);
+        return t && t.closest('[data-galeria-track]');
       });
 
-      // Dentro da galeria: marca Espaços + sub-pavimento ativo
-      // Desktop: pin (scrollY vertical = posição horizontal)
-      // Mobile: viewport.scrollLeft (overflow-x: auto no viewport)
-      if (galeriaViewport && galeriaTrack) {
+    const toc = window.HY.toc.create(tocEl);
+    if (!toc) return;
+
+    toc.registerPinnedRange({
+      parentTarget: '#galeria',
+      itemTargets: inTrackTargets,
+      getRange() {
+        const distance = getGalleryDistance();
+        if (distance <= 0) return null;
+        const start = viewportTopAbs();
+        return { start, end: start + distance };
+      },
+      getActiveSub() {
+        if (!galeriaViewport || !galeriaTrack) return null;
         const isMobile = window.matchMedia('(max-width: 759px)').matches;
+        const padLeft = parseFloat(getComputedStyle(galeriaTrack).paddingLeft) || 0;
+
+        let progress = 0;
         if (isMobile) {
-          const galeriaTop = viewportTopAbs();
-          const galeriaBottom = galeriaTop + galeriaViewport.offsetHeight;
-          const inViewVertically =
-            window.scrollY + window.innerHeight > galeriaTop &&
-            window.scrollY < galeriaBottom;
-          if (inViewVertically) {
-            const maxScroll = galeriaViewport.scrollWidth - galeriaViewport.clientWidth;
-            if (maxScroll > 0) {
-              const progress = galeriaViewport.scrollLeft / maxScroll;
-              activeTarget = '#galeria';
-              const padLeft = parseFloat(getComputedStyle(galeriaTrack).paddingLeft) || 0;
-              items.forEach((it) => {
-                const t = document.querySelector(it.dataset.tocTarget);
-                if (!t || !t.closest('[data-galeria-track]')) return;
-                const ratio = Math.max(0, Math.min(1, (t.offsetLeft - padLeft - 32) / maxScroll));
-                if (progress >= ratio - 0.04) activeTarget = it.dataset.tocTarget;
-              });
-            }
-          }
+          const maxScroll = galeriaViewport.scrollWidth - galeriaViewport.clientWidth;
+          if (maxScroll <= 0) return null;
+          progress = galeriaViewport.scrollLeft / maxScroll;
         } else {
           const distance = getGalleryDistance();
-          const galeriaStart = viewportTopAbs();
-          const galeriaEnd = galeriaStart + distance;
-          if (window.scrollY >= galeriaStart && window.scrollY <= galeriaEnd && distance > 0) {
-            const galeriaProgress = (window.scrollY - galeriaStart) / distance;
-            activeTarget = '#galeria';
-            const inTrack = getInTrackTargets();
-            inTrack.forEach((t) => {
-              if (galeriaProgress >= t.ratio - 0.04) activeTarget = t.sel;
-            });
-          }
+          if (distance <= 0) return null;
+          const start = viewportTopAbs();
+          progress = (window.scrollY - start) / distance;
         }
-      }
 
-      items.forEach((it) => {
-        it.classList.toggle('is-active', it.dataset.tocTarget === activeTarget);
-      });
-    }
-    update();
-    window.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update);
-    if (galeriaViewport) {
-      galeriaViewport.addEventListener('scroll', update, { passive: true });
-    }
+        const denom = isMobile
+          ? (galeriaViewport.scrollWidth - galeriaViewport.clientWidth)
+          : getGalleryDistance();
+        if (denom <= 0) return null;
 
-    // Intro: TOC nasce expandido por ~2.5s pra mostrar a estrutura, depois colapsa
-    toc.classList.add('is-intro');
-    setTimeout(() => toc.classList.remove('is-intro'), 2500);
+        // Acha o último sub-item cuja posição já foi cruzada
+        let active = null;
+        inTrackTargets
+          .map(sel => {
+            const t = document.querySelector(sel);
+            if (!t) return null;
+            const ratio = Math.max(0, Math.min(1, (t.offsetLeft - padLeft - 32) / denom));
+            return { sel, ratio };
+          })
+          .filter(Boolean)
+          .sort((a, b) => a.ratio - b.ratio)
+          .forEach(t => { if (progress >= t.ratio - 0.04) active = t.sel; });
 
-    // Helper exposto: navega pra qualquer target (no track ou fora)
-    function goToTarget(sel) {
-      const lenis = window.HY && window.HY.lenis && window.HY.lenis();
-
-      // Caso especial: __top vai pro início da página
-      if (sel === '__top') {
-        if (lenis) lenis.scrollTo(0, { duration: 1.4 });
-        else window.scrollTo({ top: 0, behavior: PREFERS_REDUCED ? 'auto' : 'smooth' });
-        return;
-      }
-
-      const target = document.querySelector(sel);
-      if (!target) return;
-      const inTrack = galeriaTrack && target.closest('[data-galeria-track]');
-      const isMobile = window.matchMedia('(max-width: 759px)').matches;
-
-      if (inTrack && !isMobile) {
-        // Desktop pin: scrollY único combina vertical + horizontal
-        if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
-        const scrollY = verticalForPinned(target);
-        if (scrollY != null) {
-          if (lenis) lenis.scrollTo(scrollY, { duration: 1.5 });
-          else window.scrollTo({ top: scrollY, behavior: PREFERS_REDUCED ? 'auto' : 'smooth' });
-        }
-        return;
-      }
-
-      if (inTrack && isMobile) {
-        // Mobile: vertical até a galeria + horizontal no VIEWPORT (em mobile o
-        // overflow-x: auto fica no viewport, não no track)
+        return active;
+      },
+      getScrollYFor(sel) {
+        const target = document.querySelector(sel);
+        if (!target || !galeriaViewport || !galeriaTrack) return null;
+        const isMobile = window.matchMedia('(max-width: 759px)').matches;
         const padLeft = parseFloat(getComputedStyle(galeriaTrack).paddingLeft) || 0;
-        // target.offsetLeft é relativo ao track. Como o track é child do
-        // viewport sem offset adicional, vale também pro viewport.
+
+        if (!isMobile) {
+          // Desktop pin: combina vertical + horizontal num scrollY único
+          if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
+          const distance = getGalleryDistance();
+          const top = viewportTopAbs();
+          if (distance <= 0) return top;
+          const desiredX = Math.max(0, Math.min(distance, target.offsetLeft - padLeft - 32));
+          return top + desiredX;
+        }
+
+        // Mobile: scroll vertical pro viewport + horizontal no scroll-x do viewport
         const scroller = galeriaViewport;
         const maxScroll = scroller.scrollWidth - scroller.clientWidth;
         const desiredX = Math.max(0, Math.min(maxScroll, target.offsetLeft - padLeft - 16));
         const verticalTop = viewportTopAbs() - 80;
-
-        const doHorizontal = () => {
-          scroller.scrollTo({
-            left: desiredX,
-            behavior: PREFERS_REDUCED ? 'auto' : 'smooth',
-          });
-        };
-
-        if (lenis) {
-          lenis.scrollTo(verticalTop, { duration: 1.0, onComplete: doHorizontal });
-          setTimeout(doHorizontal, PREFERS_REDUCED ? 0 : 1100);
-        } else {
-          window.scrollTo({ top: verticalTop, behavior: PREFERS_REDUCED ? 'auto' : 'smooth' });
-          setTimeout(doHorizontal, PREFERS_REDUCED ? 0 : 600);
-        }
-        return;
-      }
-
-      // Default: target fora do track
-      if (lenis) lenis.scrollTo(target, { offset: -80, duration: 1.4 });
-      else target.scrollIntoView({ behavior: PREFERS_REDUCED ? 'auto' : 'smooth', block: 'start' });
-    }
-    window.HY = window.HY || {};
-    window.HY.goToTarget = goToTarget;
-
-    // Click no TOC — com tratamento mobile (scrollIntoView do chip ativo)
-    items.forEach((item) => {
-      item.addEventListener('click', (e) => {
-        e.preventDefault();
-        goToTarget(item.dataset.tocTarget);
-        if (window.matchMedia('(max-width: 759px)').matches) {
-          item.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
-        }
-      });
+        setTimeout(() => scroller.scrollTo({
+          left: desiredX,
+          behavior: PREFERS_REDUCED ? 'auto' : 'smooth',
+        }), PREFERS_REDUCED ? 0 : 700);
+        return verticalTop;
+      },
     });
 
-    // Listener global — qualquer [data-toc-target] FORA do TOC (cards, CTAs, etc.)
+    // Re-update no scroll horizontal mobile da galeria
+    if (galeriaViewport) {
+      galeriaViewport.addEventListener('scroll', toc.update, { passive: true });
+    }
+
+    // Expõe goToTarget pra outros componentes (cards de tipologia, CTAs)
+    window.HY = window.HY || {};
+    window.HY.goToTarget = toc.goToTarget;
+
+    // Listener global — qualquer [data-toc-target] FORA do TOC (cards, CTAs)
     document.addEventListener('click', (e) => {
       const link = e.target.closest('[data-toc-target]');
       if (!link) return;
-      if (link.closest('[data-emp-toc]')) return; // TOC tem listener próprio
+      if (link.closest('[data-toc]')) return; // TOC tem listener próprio
       e.preventDefault();
-      goToTarget(link.dataset.tocTarget);
+      toc.goToTarget(link.dataset.tocTarget);
     });
   }
 

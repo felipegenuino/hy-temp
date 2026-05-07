@@ -224,6 +224,242 @@
   }
 
   // ============================================================
+  // 8.5 TOC — componente genérico de navegação interna
+  // Uso:
+  //   const tocEl = document.querySelector('[data-toc]');
+  //   const toc = HY.toc.create(tocEl);
+  //   // extensão opcional pra ranges pinned (slider/galeria):
+  //   toc.registerPinnedRange({
+  //     parentTarget: '#empreendimentos',
+  //     itemTargets:  ['#emp-arbor', '#emp-piemonte', ...],
+  //     getRange:    () => ({ start, end }),         // scrollY range
+  //     getActiveSub:() => '#emp-arbor',             // sub-item ativo dentro do range
+  //     getScrollYFor: (sel) => Y                    // pra click navegar até o item
+  //   });
+  // ============================================================
+  function createToc(tocEl) {
+    if (!tocEl) return null;
+    const items = Array.from(tocEl.querySelectorAll('[data-toc-target]'));
+    if (!items.length) return null;
+
+    const pinnedRanges = [];
+
+    function topAbs(el) {
+      let t = 0, e = el;
+      while (e) { t += e.offsetTop || 0; e = e.offsetParent; }
+      if (t === 0) t = el.getBoundingClientRect().top + window.scrollY;
+      return t;
+    }
+
+    function update() {
+      const offset = window.innerHeight * 0.35;
+      const y = window.scrollY + offset;
+
+      // Ignora targets que estão dentro de pinned ranges (eles têm lógica própria)
+      const pinnedTargets = new Set();
+      pinnedRanges.forEach(r => r.itemTargets.forEach(s => pinnedTargets.add(s)));
+
+      let active = '__top';
+      items.forEach((it) => {
+        const sel = it.dataset.tocTarget;
+        if (sel === '__top') return;
+        if (pinnedTargets.has(sel)) return;
+        const s = document.querySelector(sel);
+        if (!s) return;
+        const top = topAbs(s);
+        if (top <= y) active = sel;
+      });
+
+      // Pinned ranges: dentro do range, ativa parent + sub-item
+      pinnedRanges.forEach((r) => {
+        const range = typeof r.getRange === 'function' ? r.getRange() : null;
+        if (!range || range.start == null || range.end == null) return;
+        if (window.scrollY >= range.start && window.scrollY <= range.end) {
+          if (r.parentTarget) active = r.parentTarget;
+          const sub = typeof r.getActiveSub === 'function' ? r.getActiveSub() : null;
+          if (sub) active = sub;
+        }
+      });
+
+      let changed = false;
+      items.forEach((it) => {
+        const becomes = it.dataset.tocTarget === active;
+        const was = it.classList.contains('is-active');
+        if (becomes !== was) changed = true;
+        it.classList.toggle('is-active', becomes);
+      });
+
+      // Mobile: rola TOC horizontal pra centralizar item ativo
+      if (changed && window.matchMedia('(max-width: 759px)').matches) {
+        const a = tocEl.querySelector('.emp-toc__item.is-active');
+        if (a) a.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      }
+    }
+
+    function goToTarget(sel) {
+      const lenisInst = window.HY && window.HY.lenis && window.HY.lenis();
+
+      if (sel === '__top') {
+        if (lenisInst) lenisInst.scrollTo(0, { duration: 1.4 });
+        else window.scrollTo({ top: 0, behavior: PREFERS_REDUCED ? 'auto' : 'smooth' });
+        return;
+      }
+
+      // Sub-item de pinned range — usa getScrollYFor se fornecido
+      const range = pinnedRanges.find(r => r.itemTargets.includes(sel));
+      if (range && typeof range.getScrollYFor === 'function') {
+        const targetY = range.getScrollYFor(sel);
+        if (targetY != null) {
+          if (lenisInst) lenisInst.scrollTo(targetY, { duration: 1.5 });
+          else window.scrollTo({ top: targetY, behavior: PREFERS_REDUCED ? 'auto' : 'smooth' });
+          return;
+        }
+      }
+
+      const target = document.querySelector(sel);
+      if (!target) return;
+      if (lenisInst) lenisInst.scrollTo(target, { offset: -80, duration: 1.4 });
+      else target.scrollIntoView({ behavior: PREFERS_REDUCED ? 'auto' : 'smooth', block: 'start' });
+    }
+
+    // Click handler
+    items.forEach((item) => {
+      item.addEventListener('click', (e) => {
+        e.preventDefault();
+        goToTarget(item.dataset.tocTarget);
+        if (window.matchMedia('(max-width: 759px)').matches) {
+          item.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        }
+      });
+    });
+
+    // Intro: TOC nasce expandido por ~2.5s
+    tocEl.classList.add('is-intro');
+    setTimeout(() => tocEl.classList.remove('is-intro'), 2500);
+
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+
+    return {
+      update,
+      goToTarget,
+      registerPinnedRange(range) {
+        pinnedRanges.push(range);
+        update();
+      },
+    };
+  }
+
+  // ============================================================
+  // 8.6 TOC.mount — gera o TOC automaticamente a partir de headings
+  // Uso típico (página content-driven, ex: blog post):
+  //   HY.toc.mount({ scope: 'article.post' });
+  //
+  // Opções:
+  //   scope:      seletor ou Element pra varrer (default: 'main')
+  //   headings:   seletor dos headings a virar items (default: 'h2, h3')
+  //   container:  onde injetar — se não existir, cria <aside data-toc> no body
+  //   topItem:    label do item Topo (default: 'Topo' · false desabilita)
+  //   exclude:    seletor de headings ignorados (default: '[data-toc-skip]')
+  //   ariaLabel:  aria-label do <aside> quando criado
+  //
+  // Override por heading (markup do conteúdo):
+  //   data-toc-skip      — ignora esse heading
+  //   data-toc-label="X" — usa "X" como label do item
+  //   data-toc-id="x"    — força id custom (em vez de slugify)
+  //
+  // Retorna a mesma API de HY.toc.create() — pode chamar registerPinnedRange.
+  // ============================================================
+  function mountToc(options) {
+    const opts = Object.assign({
+      scope: 'main',
+      headings: 'h2, h3',
+      container: '[data-toc]',
+      topItem: 'Topo',
+      exclude: '[data-toc-skip]',
+      ariaLabel: 'Navegação interna da página',
+    }, options || {});
+
+    const scopeEl = typeof opts.scope === 'string'
+      ? document.querySelector(opts.scope)
+      : opts.scope;
+    if (!scopeEl) return null;
+
+    let container = typeof opts.container === 'string'
+      ? document.querySelector(opts.container)
+      : opts.container;
+    if (!container) {
+      container = document.createElement('aside');
+      container.className = 'emp-toc';
+      container.setAttribute('data-toc', '');
+      container.setAttribute('aria-label', opts.ariaLabel);
+      document.body.appendChild(container);
+    } else if (!container.classList.contains('emp-toc')) {
+      container.classList.add('emp-toc');
+    }
+
+    // Pool de IDs já usados na página pra evitar colisão na geração de slug
+    const usedIds = new Set();
+    document.querySelectorAll('[id]').forEach(el => usedIds.add(el.id));
+
+    function slugify(text) {
+      return (text || '')
+        .toString()
+        .normalize('NFD').replace(/[\̀-\ͯ]/g, '')
+        .toLowerCase()
+        .trim()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/(^-+|-+$)/g, '') || 'section';
+    }
+    function uniqueId(base) {
+      let id = base;
+      let i = 2;
+      while (usedIds.has(id)) id = `${base}-${i++}`;
+      usedIds.add(id);
+      return id;
+    }
+    function escapeHtml(s) {
+      return String(s)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    const headings = Array.from(scopeEl.querySelectorAll(opts.headings))
+      .filter(h => !h.matches(opts.exclude));
+
+    if (!headings.length) return null;
+
+    let html = '';
+    if (opts.topItem) {
+      html += '<a href="#__top" data-toc-target="__top" class="emp-toc__item emp-toc__item--top">'
+        + '<span class="emp-toc__dot emp-toc__dot--up" aria-hidden="true"></span>'
+        + '<span class="emp-toc__label">' + escapeHtml(opts.topItem) + '</span>'
+        + '</a>';
+    }
+
+    headings.forEach(h => {
+      // garante id (slug do texto se não tiver)
+      let id = h.id;
+      if (!id) {
+        id = h.dataset.tocId || uniqueId(slugify(h.textContent));
+        h.id = id;
+      }
+      const label = h.dataset.tocLabel || h.textContent.trim();
+      const isSub = h.tagName.toLowerCase() === 'h3';
+      const cls = 'emp-toc__item' + (isSub ? ' emp-toc__item--sub' : '');
+
+      html += '<a href="#' + id + '" data-toc-target="#' + id + '" class="' + cls + '">'
+        + '<span class="emp-toc__dot" aria-hidden="true"></span>'
+        + '<span class="emp-toc__label">' + escapeHtml(label) + '</span>'
+        + '</a>';
+    });
+
+    container.innerHTML = html;
+    return createToc(container);
+  }
+
+  // ============================================================
   // 9. PAGE TRANSITION — cortina editorial (slide cover/uncover)
   // ============================================================
   function initPageTransitions() {
@@ -472,8 +708,9 @@
     boot();
   }
 
-  // expor pra debug
+  // expor API pública
   window.HY = window.HY || {};
   window.HY.lenis = () => lenis;
   window.HY.reducedMotion = PREFERS_REDUCED;
+  window.HY.toc = { create: createToc, mount: mountToc };
 })();

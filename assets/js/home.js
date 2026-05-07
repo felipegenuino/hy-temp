@@ -353,22 +353,17 @@
   }
 
   // ============================================================
-  // 9. TOC FLUTUANTE (home) — scroll-spy + click smooth
-  //    Trata empreendimentos sub-itens dentro do slider pinned.
+  // 9. TOC — usa o componente HY.toc + registra slider como pinned range
   // ============================================================
   function initHomeToc() {
-    const toc = document.querySelector('[data-home-toc]');
+    const tocEl = document.querySelector('[data-toc]');
+    if (!tocEl || !window.HY || !window.HY.toc) return;
+    const toc = window.HY.toc.create(tocEl);
     if (!toc) return;
-    const items = Array.from(toc.querySelectorAll('[data-toc-target]'));
-    if (!items.length) return;
 
-    // Helper: descobre se um target está dentro do slider track
-    function isInSlider(sel) {
-      const t = document.querySelector(sel);
-      return t && !!t.closest('[data-h-track]');
-    }
+    // Targets dos sub-itens do slider (na ordem dos slides)
+    const subTargets = ['#emp-intro', '#emp-arbor', '#emp-piemonte', '#emp-serenita', '#emp-tramonto'];
 
-    // Helper: índice de slide pelo seu id (#emp-arbor → 1, ...)
     function slideIndexByTarget(sel) {
       const slider = window.HY && window.HY.homeSlider;
       if (!slider) return -1;
@@ -377,145 +372,60 @@
       return Array.from(slider.slides).indexOf(t);
     }
 
-    function update() {
-      const offset = window.innerHeight * 0.35;
-      const y = window.scrollY + offset;
-      const slider = window.HY && window.HY.homeSlider;
-
-      // Default: Topo
-      let activeTarget = '__top';
-
-      // Marca section-level active (ignora sub-itens do slider aqui)
-      items.forEach((it) => {
-        const sel = it.dataset.tocTarget;
-        if (sel === '__top') return;
-        if (isInSlider(sel)) return; // sub-itens do slider tratados depois
-        const s = document.querySelector(sel);
-        if (!s) return;
-        let top = 0;
-        let el = s;
-        while (el) {
-          top += el.offsetTop || 0;
-          el = el.offsetParent;
-        }
-        if (top === 0) {
-          top = s.getBoundingClientRect().top + window.scrollY;
-        }
-        if (top <= y) activeTarget = sel;
-      });
-
-      // Dentro do range do slider pinned, marca sub-item correspondente
-      if (slider && slider.distance > 0) {
-        const startY = slider.start;
-        const endY = slider.end;
-        if (window.scrollY >= startY && window.scrollY <= endY) {
-          const progress = (window.scrollY - startY) / slider.distance;
-          const idx = Math.round(progress * (slider.total - 1));
-          activeTarget = '#empreendimentos';
-          // marca o sub-item correspondente como activeTarget também
-          const subItems = items.filter((it) => isInSlider(it.dataset.tocTarget));
-          if (subItems.length) {
-            const subTarget = subItems.find((it) => slideIndexByTarget(it.dataset.tocTarget) === idx);
-            if (subTarget) activeTarget = subTarget.dataset.tocTarget;
+    toc.registerPinnedRange({
+      parentTarget: '#empreendimentos',
+      itemTargets: subTargets,
+      getRange() {
+        const slider = window.HY && window.HY.homeSlider;
+        if (!slider || !slider.distance) return null;
+        return { start: slider.start, end: slider.end };
+      },
+      getActiveSub() {
+        const slider = window.HY && window.HY.homeSlider;
+        if (!slider) return null;
+        const isMobile = window.matchMedia('(max-width: 759px)').matches;
+        let idx = -1;
+        if (!isMobile && slider.distance > 0) {
+          const progress = (window.scrollY - slider.start) / slider.distance;
+          idx = Math.round(progress * (slider.total - 1));
+        } else if (isMobile && slider.viewport) {
+          const v = slider.viewport;
+          const maxScroll = v.scrollWidth - v.clientWidth;
+          if (maxScroll > 0) {
+            const progress = v.scrollLeft / maxScroll;
+            idx = Math.round(progress * (slider.total - 1));
           }
         }
-      }
-
-      // Mobile (sem pin): se slider visível e tem scroll horizontal, marca por progress horizontal
-      if (slider && window.matchMedia('(max-width: 759px)').matches) {
-        const v = slider.viewport;
-        if (v) {
-          const rect = v.getBoundingClientRect();
-          const inView = rect.bottom > 0 && rect.top < window.innerHeight;
-          if (inView) {
-            const maxScroll = v.scrollWidth - v.clientWidth;
-            if (maxScroll > 0) {
-              const progress = v.scrollLeft / maxScroll;
-              const idx = Math.round(progress * (slider.total - 1));
-              activeTarget = '#empreendimentos';
-              const subItems = items.filter((it) => isInSlider(it.dataset.tocTarget));
-              const subTarget = subItems.find((it) => slideIndexByTarget(it.dataset.tocTarget) === idx);
-              if (subTarget) activeTarget = subTarget.dataset.tocTarget;
-            }
-          }
-        }
-      }
-
-      items.forEach((it) => {
-        it.classList.toggle('is-active', it.dataset.tocTarget === activeTarget);
-      });
-    }
-    update();
-    window.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update);
-    const sliderRef = window.HY && window.HY.homeSlider;
-    if (sliderRef && sliderRef.viewport) {
-      sliderRef.viewport.addEventListener('scroll', update, { passive: true });
-    }
-
-    // Intro: TOC nasce expandido por ~2.5s, depois colapsa
-    toc.classList.add('is-intro');
-    setTimeout(() => toc.classList.remove('is-intro'), 2500);
-
-    function goToTarget(sel) {
-      const lenis = window.HY && window.HY.lenis && window.HY.lenis();
-      const slider = window.HY && window.HY.homeSlider;
-      const isMobile = window.matchMedia('(max-width: 759px)').matches;
-
-      if (sel === '__top') {
-        if (lenis) lenis.scrollTo(0, { duration: 1.4 });
-        else window.scrollTo({ top: 0, behavior: PREFERS_REDUCED ? 'auto' : 'smooth' });
-        return;
-      }
-
-      // Sub-item do slider: posicionar slide alvo no viewport
-      if (isInSlider(sel) && slider) {
+        if (idx < 0) return null;
+        return subTargets.find(s => slideIndexByTarget(s) === idx) || null;
+      },
+      getScrollYFor(sel) {
+        const slider = window.HY && window.HY.homeSlider;
+        const isMobile = window.matchMedia('(max-width: 759px)').matches;
         const idx = slideIndexByTarget(sel);
-        if (idx < 0) return;
+        if (idx < 0 || !slider) return null;
 
         if (!isMobile && slider.distance > 0) {
-          // Desktop pin: scrollY = pin_start + progress * distance
           const targetProgress = slider.total > 1 ? idx / (slider.total - 1) : 0;
-          const targetY = slider.start + targetProgress * slider.distance;
-          if (lenis) lenis.scrollTo(targetY, { duration: 1.5 });
-          else window.scrollTo({ top: targetY, behavior: PREFERS_REDUCED ? 'auto' : 'smooth' });
-          return;
+          return slider.start + targetProgress * slider.distance;
         }
-
         // Mobile: scroll vertical pro viewport + horizontal pro slide
         const v = slider.viewport;
-        if (!v) return;
+        if (!v) return null;
         const verticalTop = v.getBoundingClientRect().top + window.scrollY - 80;
         const slideEl = slider.slides[idx];
         const desiredX = slideEl ? Math.max(0, slideEl.offsetLeft) : 0;
-
-        const doH = () => v.scrollTo({ left: desiredX, behavior: PREFERS_REDUCED ? 'auto' : 'smooth' });
-        if (lenis) {
-          lenis.scrollTo(verticalTop, { duration: 1.0, onComplete: doH });
-          setTimeout(doH, PREFERS_REDUCED ? 0 : 1100);
-        } else {
-          window.scrollTo({ top: verticalTop, behavior: PREFERS_REDUCED ? 'auto' : 'smooth' });
-          setTimeout(doH, PREFERS_REDUCED ? 0 : 600);
-        }
-        return;
-      }
-
-      // Default: target fora do slider
-      const target = document.querySelector(sel);
-      if (!target) return;
-      if (lenis) lenis.scrollTo(target, { offset: -80, duration: 1.4 });
-      else target.scrollIntoView({ behavior: PREFERS_REDUCED ? 'auto' : 'smooth', block: 'start' });
-    }
-
-    items.forEach((item) => {
-      item.addEventListener('click', (e) => {
-        e.preventDefault();
-        goToTarget(item.dataset.tocTarget);
-        if (window.matchMedia('(max-width: 759px)').matches) {
-          item.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
-        }
-      });
+        // Programa horizontal scroll após a navegação vertical
+        setTimeout(() => v.scrollTo({ left: desiredX, behavior: PREFERS_REDUCED ? 'auto' : 'smooth' }), PREFERS_REDUCED ? 0 : 700);
+        return verticalTop;
+      },
     });
+
+    // Re-update no scroll horizontal mobile do slider
+    const sliderRef = window.HY && window.HY.homeSlider;
+    if (sliderRef && sliderRef.viewport) {
+      sliderRef.viewport.addEventListener('scroll', toc.update, { passive: true });
+    }
   }
 
   ready(() => {

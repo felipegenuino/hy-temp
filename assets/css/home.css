@@ -112,6 +112,21 @@
       rgba(10, 10, 10, 0.35) 65%,
       rgba(10, 10, 10, 0.90) 100%);
 }
+/* Mobile: overlay bem mais denso pra garantir legibilidade do texto */
+@media (max-width: 759px) {
+  .hero__overlay {
+    background:
+      linear-gradient(180deg,
+        rgba(10, 10, 10, 0.55) 0%,
+        rgba(10, 10, 10, 0.45) 25%,
+        rgba(10, 10, 10, 0.70) 55%,
+        rgba(10, 10, 10, 0.92) 80%,
+        rgba(10, 10, 10, 0.98) 100%),
+      linear-gradient(115deg,
+        rgba(26, 45, 41, 0.55) 0%,
+        rgba(26, 45, 41, 0.40) 100%);
+  }
+}
 .hero__content {
   position: relative;
   z-index: 2;
@@ -138,6 +153,9 @@
 }
 
 .hero__headline {
+  font-size: clamp(2rem, 5vw, 4.5rem);
+  letter-spacing: var(--tracking-tighter);
+  line-height: 1.0;
   max-width: 18ch;
   margin: 0;
 }
@@ -594,6 +612,18 @@
       rgba(10,10,10,0.30) 45%,
       rgba(10,10,10,0.10) 70%,
       rgba(10,10,10,0.60) 100%);
+}
+/* Mobile: overlay quase opaco — fotografia fica como atmosfera, texto domina */
+@media (max-width: 759px) {
+  .empreendimento-slide__overlay {
+    background:
+      linear-gradient(180deg,
+        rgba(10,10,10,0.78) 0%,
+        rgba(10,10,10,0.86) 30%,
+        rgba(10,10,10,0.97) 55%,
+        rgba(10,10,10,1.00) 80%,
+        rgba(10,10,10,1.00) 100%);
+  }
 }
 .empreendimento-slide__inner {
   position: relative;
